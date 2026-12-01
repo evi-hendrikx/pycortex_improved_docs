@@ -97,8 +97,9 @@ below links to the page that explains it in full.
         A :class:`cortex.Vertex` object: functional data already indexed
         per-vertex on the cortical surface mesh rather than per-voxel. Use
         a ``Vertex`` when your data was computed on the surface already
-        (e.g. after `cortex.db.get_surf` mapping, or surface-based
-        analyses), skipping the volume-to-surface sampling step entirely.
+        (e.g. after mapping a ``Volume`` with ``Volume.map`` or a
+        :doc:`mapper <mapping>`, or from surface-based analyses), skipping
+        the volume-to-surface sampling step entirely.
 
     Dataset
         A :class:`cortex.Dataset`: a named collection of ``Volume``/

@@ -15,8 +15,8 @@ S1 is the example subject that comes with pycortex, but if you want to plot
 data onto a different subject, you will need to have them in your filestore,
 and you will also need a flatmap for them.
 
-S1's surfaces are already bundled with your pycortex install (see the
-:doc:`/overview` page and its glossary), so the download below is only
+S1's surfaces are already bundled with your pycortex install, so the
+download below is only
 fetching the retinotopy *data* — you don't need to import or align
 anything before running this example.
 """
@@ -34,15 +34,15 @@ ret_data = cortex.load("S1_retinotopy.hdf")
 
 # The retinotopy data has to be divided into left and right hemispheres
 left_data = ret_data.angle_left
-cortex.quickshow(left_data, with_curvature=True, 
-							curvature_contrast=0.5, 
-							curvature_brightness=0.5, 
-							curvature_threshold=True)
+cortex.quickshow(left_data, with_curvature=True,
+                 curvature_contrast=0.5,
+                 curvature_brightness=0.5,
+                 curvature_threshold=True)
 plt.show()
 
 right_data = ret_data.angle_right
-cortex.quickshow(right_data, with_curvature=True, 
-							 curvature_contrast=0.5, 
-							 curvature_brightness=0.5, 
-							 curvature_threshold=True)
+cortex.quickshow(right_data, with_curvature=True,
+                 curvature_contrast=0.5,
+                 curvature_brightness=0.5,
+                 curvature_threshold=True)
 plt.show()

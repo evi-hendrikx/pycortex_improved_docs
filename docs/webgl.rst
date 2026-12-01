@@ -175,7 +175,7 @@ unfold              level of unfolding
 pivot               angle between hemispheres
 shift               distance between hemispheres
 depth               cortical depth
-bumpy_flatmap       give the flatmap relief, see below
+bumpy_flatmap       give the flatmap relief
 bumpy_flatmap_scale how much to exaggerate that relief
 left                toggle left hemisphere
 right               toggle right hemisphere
