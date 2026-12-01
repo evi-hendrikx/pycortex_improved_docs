@@ -32,4 +32,4 @@ t1w_volume = cortex.Volume(t1_image_path, subject_id, 'identity')
 
 # And show the result.
 ds = cortex.Dataset(t1w=t1w_volume)
-cortex.webgl.show(ds)
+cortex.webshow(ds)

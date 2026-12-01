@@ -129,7 +129,7 @@ paste that one ``<g inkscape:label="CS">`` group inside the subject's own
     import cortex
     svg = cortex.db.get_overlay('S1')
     svg.sulci['CS']                                   # the drawn sulcus, parsed
-    cortex.quickflat.make_figure(volume, with_sulci=True)
+    cortex.quickshow(volume, with_sulci=True)
 
 The paths' coordinates are already in the overlay's own coordinate system, so nothing needs to be
 rescaled. Inkscape can also open the exported file directly.

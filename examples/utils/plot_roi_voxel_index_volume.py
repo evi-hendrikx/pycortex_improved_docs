@@ -33,12 +33,12 @@ roi_data = cortex.Volume(index_volume, subject, xfm,
                          cmap="RdBu_r", # Shades of blue for L hem, red for R hem ROIs
                          )
 
-cortex.quickflat.make_figure(roi_data,
-                             thick=1, # select a single depth (btw white matter & pia)
-                             sampler='nearest', # no interpolation
-                             with_curvature=True,
-                             with_colorbar=True,
-                             )
+cortex.quickshow(roi_data,
+                 thick=1, # select a single depth (btw white matter & pia)
+                 sampler='nearest', # no interpolation
+                 with_curvature=True,
+                 with_colorbar=True,
+                 )
 print("Index keys for which ROI is which in `index_volume`:")
 print(index_keys)
 plt.show()

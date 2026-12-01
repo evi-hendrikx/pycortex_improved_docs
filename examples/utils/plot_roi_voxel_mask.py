@@ -34,11 +34,11 @@ roi_data = cortex.Volume(roi_masks[roi], subject, xfm,
                          cmap="inferno", # For pretty
                          )
 
-cortex.quickflat.make_figure(roi_data,
-                             thick=1, # select a single depth (btw white matter & pia)
-                             sampler='nearest', # no interpolation
-                             with_curvature=True,
-                             with_colorbar=True,
-                             )
+cortex.quickshow(roi_data,
+                 thick=1, # select a single depth (btw white matter & pia)
+                 sampler='nearest', # no interpolation
+                 with_curvature=True,
+                 with_colorbar=True,
+                 )
 
 plt.show()

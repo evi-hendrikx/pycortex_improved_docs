@@ -83,23 +83,20 @@ pycortex does)**
             │  (VolumeRGB / Volume2D and their Vertex counterparts, for
             │  precomputed colors or two or three jointly-colormapped quantities)
             │
-            ├──► cortex.quickflat.make_figure / make_png / make_svg
+            ├──► cortex.quickshow  (= quickflat.make_figure; also make_png / make_svg)
             │        -> static flatmap image, with optional layers:
             │           ROI outlines & labels, sulci, curvature shading,
             │           dropout hatching, colorbar, cutouts — see
             │           :doc:`rois` and :doc:`colormaps`
             │
-            └──► cortex.webgl.show / cortex.webgl.make_static
+            └──► cortex.webshow  (= webgl.show; also webgl.make_static)
                      -> interactive viewer in a browser: drag between
                         folded/inflated/flattened, switch datasets and
                         colormaps live, draw ROIs/sulci in-browser (see
                         :doc:`roidraw`), save/restore viewpoints, play
                         back time-series data — see :doc:`webgl`
 
-``cortex.quickshow`` is an alias for ``cortex.quickflat.make_figure``,
-and ``cortex.webshow`` is an alias for ``cortex.webgl.show`` — both used
-throughout the docs and examples. The Phase 2 options above are only a
-summary; :doc:`auto_examples/index` has real, runnable code for most of
+The Phase 2 options above are only a summary; :doc:`auto_examples/index` has real, runnable code for most of
 them. For a single script that runs this whole diagram top to bottom
 using nothing but the bundled ``S1`` subject, see
 :ref:`sphx_glr_auto_examples_quickstart_plot_pipeline_overview.py`.
