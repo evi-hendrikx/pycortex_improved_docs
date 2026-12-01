@@ -11,11 +11,11 @@ New to pycortex? Start with the :doc:`overview` page for the mental model, and t
 
 .. _which-page:
 
-Where do I start?
------------------
+Jump to what you need
+---------------------
 
-Every page is listed in the sidebar. Where to begin depends on what you
-already have:
+Already know what you're after? Every page is listed in the sidebar, or
+jump in based on what you already have:
 
 .. list-table::
    :header-rows: 1

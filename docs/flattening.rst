@@ -31,7 +31,7 @@ Automatic flattening with autoflatten
 autoflatten_ is a separate package by Matteo Visconti di Oleggio Castello
 (source_). It projects a template set of cuts onto the subject's surfaces
 by surface-based registration, flattens the resulting patches, and imports
-the flatmaps into the pycortex database. It is an optional dependency,
+the flatmaps into the pycortex filestore. It is an optional dependency,
 installed with the ``autoflatten`` extra::
 
     pip install "pycortex[autoflatten]"
@@ -94,7 +94,7 @@ flattened.
     import cortex
 
     cortex.segment.cut_surface(
-        "sub-01",                   # Your subject ID
+        "sub-01",                   # Your subject name
         "lh",                       # Left hemisphere
         name="flatten",             # Name for this flattening attempt
         flatten_with="freesurfer",  # Or "SLIM" or "blender"
@@ -108,12 +108,12 @@ Step 2: Cut the right hemisphere
 .. code-block:: python
 
     cortex.segment.cut_surface(
-        "sub-01",                   # Your subject ID
+        "sub-01",                   # Your subject name
         "rh",                       # Right hemisphere
         name="flatten",             # Name for this flattening attempt
         flatten_with="freesurfer",  # Or "SLIM" or "blender"
         recache=True,               # Force recache of the subject
-        auto_overwrite=True,        # Overwrite PyCortex record
+        auto_overwrite=True,        # Overwrite pycortex record
         do_import_subject=True,     # Import both hemispheres when done
     )
 

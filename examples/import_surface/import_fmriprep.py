@@ -20,7 +20,7 @@ source_directory = '/derivatives/ds000164'
 # fmriprep subject name (without "sub-")
 subject_id = '001' 
 
-# import subject into pycortex database
+# import subject into the pycortex filestore
 fmriprep.import_subj(subject_id, source_directory)
 
 # We can visualize the imported subject's T1-weighted image

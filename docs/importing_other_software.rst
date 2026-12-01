@@ -45,8 +45,8 @@ To build and edit the surfaces with FreeSurfer first, see
 Importing a subject
 ~~~~~~~~~~~~~~~~~~~
 
-The usual way to create a subject in the pycortex database is to import one that has
-already been segmented with Freesurfer_::
+The usual way to create a subject in the pycortex filestore is to import one that has
+already been segmented with FreeSurfer_::
 
     import cortex
     cortex.freesurfer.import_subj(freesurfer_subject, pycortex_subject=None,
@@ -54,7 +54,7 @@ already been segmented with Freesurfer_::
                                   whitematter_surf='smoothwm',
                                   autoflatten=True)
 
-This reads from the Freesurfer subject directory,
+This reads from the FreeSurfer subject directory,
 ``$SUBJECTS_DIR/{freesurfer_subject}/``, and writes into the pycortex filestore entry
 for the subject, ``{filestore}/{pycortex_subject}/``. Only the files listed below are
 copied over. Note that ``import_subj`` overwrites any pre-existing pycortex subject
@@ -64,7 +64,7 @@ cached files for that subject.
 Anatomical volumes are converted with ``mri_convert``:
 
 ======================  =============================  ==========================
-Freesurfer file         pycortex file                  Contents
+FreeSurfer file         pycortex file                  Contents
 ======================  =============================  ==========================
 ``mri/T1.mgz``          ``anatomicals/raw.nii.gz``     T1-weighted anatomical
 ``mri/aseg.mgz``        ``anatomicals/aseg.nii.gz``    Automatic segmentation
@@ -73,14 +73,14 @@ Freesurfer file         pycortex file                  Contents
 
 Surfaces are imported for both hemispheres (``lh`` and ``rh``) and are converted with
 ``mris_convert --to-scanner``, so that they are stored in the same coordinate system
-as the anatomical volumes rather than in the Freesurfer TKR coordinate system (whose
+as the anatomical volumes rather than in the FreeSurfer TKR coordinate system (whose
 center is set to FOV/2). As a consequence, the imported surfaces will look misaligned
 with the anatomical volumes if you load them in ``freeview``, which expects TKR
-coordinates. This is expected: the surfaces in the pycortex database are only meant to
+coordinates. This is expected: the surfaces in the pycortex filestore are only meant to
 be used by pycortex.
 
 ==========================  =============================  ======================
-Freesurfer file             pycortex file                  Contents
+FreeSurfer file             pycortex file                  Contents
 ==========================  =============================  ======================
 ``surf/?h.smoothwm``        ``surfaces/wm_?h.gii``         White matter surface
 ``surf/?h.pial``            ``surfaces/pia_?h.gii``        Pial surface
@@ -94,10 +94,10 @@ smoothed and may not be appropriate for every use; ``white`` is a good alternati
 
 Surface info files hold one value per vertex. Both hemispheres are stored together in
 a single ``.npz`` file, under the keys ``left`` and ``right``. Note that the values are
-stored **negated** with respect to the Freesurfer values.
+stored **negated** with respect to the FreeSurfer values.
 
 ==========================  ================================  ==================
-Freesurfer files            pycortex file                     Contents
+FreeSurfer files            pycortex file                     Contents
 ==========================  ================================  ==================
 ``surf/?h.sulc``            ``surface-info/sulcaldepth.npz``  Sulcal depth
 ``surf/?h.thickness``       ``surface-info/thickness.npz``    Cortical thickness
@@ -106,7 +106,7 @@ Freesurfer files            pycortex file                     Contents
 
 ``import_subj`` also (re-)generates the fiducial surfaces, halfway between the white
 matter and the pial surfaces, which are used for cutting and flattening. Those are
-written back into the *Freesurfer* subject directory as ``surf/?h.fiducial``, not into
+written back into the *FreeSurfer* subject directory as ``surf/?h.fiducial``, not into
 the pycortex filestore.
 
 Labels and annotations are not imported; see ``cortex.freesurfer.get_label``.
@@ -210,7 +210,7 @@ subject and write each surface into it as GIFTI::
     surf_dir = os.path.join(cortex.db.filestore, "sub01", "surfaces")
     for hemi, (pts, polys) in [("lh", lh_wm), ("rh", rh_wm)]:
         cortex.formats.write_gii(os.path.join(surf_dir, f"wm_{hemi}.gii"), pts, polys)
-    # repeat for "pia" and, for the 3D viewer, "inflated"
+    # repeat for "pia" and, for the WebGL viewer, "inflated"
     cortex.db.reload_subjects()
 
 * Coordinates must be scanner (world) coordinates in millimetres, matching

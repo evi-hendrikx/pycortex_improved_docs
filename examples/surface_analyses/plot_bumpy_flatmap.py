@@ -38,7 +38,7 @@ from cortex.polyutils import naive_prism_height
 
 subject = "S1"
 
-# Cached in the database, so this is a lookup; computing it takes a few seconds
+# Cached in the filestore, so this is a lookup; computing it takes a few seconds
 # per hemisphere. See `cortex.polyutils.FlatSlab` for the parameters.
 npz = cortex.db.get_surfinfo(subject, type="bumpy_flatmap")
 offsets = np.vstack([npz["bump_left"], npz["bump_right"]])

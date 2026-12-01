@@ -5,8 +5,8 @@ A functional (EPI) scan and the anatomical scan used to build a subject's
 surfaces are almost never acquired with the subject in exactly the same
 position, and EPI sequences (optimized for T2* contrast) suffer larger and
 different geometric distortions than the T1 anatomical. Before functional
-data can be put on the surface, pycortex needs a :term:`transform <xfm /
-transform>` that maps one onto the other (see :doc:`transforms` for what it
+data can be put on the surface, pycortex needs a :term:`transform` that
+maps one onto the other (see :doc:`transforms` for what it
 stores). The alignment is limited to a **rigid-body** transform (6 degrees
 of freedom: translation and rotation): the two scans are of the same
 physical brain, so more freedom would only let the alignment silently
@@ -23,7 +23,7 @@ The examples below use subject ``S1``, a new transform named
 functional run, in any format nibabel reads. This is usually the temporal
 mean image.
 
-Automatic Alignment
+Automatic alignment
 -------------------
 
 Call ``cortex.align.automatic`` to align the brain automatically::
@@ -66,7 +66,7 @@ alignment finishes; pass ``noclean=True`` to keep them there instead
 (useful for debugging), in which case the function returns the temp
 directory's path.
 
-Automatically Tweaking Alignments
+Automatically tweaking alignments
 ---------------------------------
 In theory, a pre-existing alignment can be tweaked automatically.
 Like ``cortex.align.automatic_fsl``, this is done via FSL BBR.
@@ -77,7 +77,7 @@ In practice, the search range is too big to be reliably useful, and tweaking sho
 
 .. _manual-alignment:
 
-Manual Alignment
+Manual alignment
 -----------------
 
 Automatic alignment typically gets you most of the way to a good
@@ -108,7 +108,7 @@ you're done, **save the registration** — FreeView will want to write it
 somewhere in a temporary ``fsalign_...`` directory pycortex just created;
 save it there under the name pycortex tells you to use (``register.lta``
 by default, the ``output_name`` argument) and then close FreeView.
-Pycortex then converts that file and saves the result into the database
+Pycortex then converts that file and saves the result into the filestore
 as a new transform.
 
 A few other arguments:

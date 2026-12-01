@@ -91,7 +91,7 @@ Using the viewer
 The viewer is driven with the keyboard, the mouse and the control panel.
 
 
-Keyboard Shortcuts
+Keyboard shortcuts
 ^^^^^^^^^^^^^^^^^^
 
 There are many keyboard shortcuts that allow for more fluid interaction with the WebGL viewer. A complete list of keyboard shortcuts can also be displayed in the viewer by pressing the **h** key.
@@ -126,7 +126,7 @@ shift + s       save current view as png
 =============   ====================================
 
 
-Mouse and Trackpad Controls
+Mouse and trackpad controls
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The camera is driven directly from the 3D view.
@@ -144,12 +144,12 @@ pinch                          zoom in and out
 Pinch-to-zoom works both on laptop trackpads and on touchscreens, and zooms the
 brain rather than the surrounding web page.
 
-View Controls
+View controls
 ^^^^^^^^^^^^^
 
 The **Open Controls** button in the upper right corner opens a control panel for many different display options.
 
-Camera Controls
+Camera controls
 ***************
 
 ======== =====================================================
@@ -165,7 +165,7 @@ flatten  flatten cortical surface
 ======== =====================================================
 
 
-Surface Controls
+Surface controls
 ****************
 
 =================== ==================================
@@ -182,7 +182,7 @@ right               toggle right hemisphere
 =================== ==================================
 
 
-Lighting Controls
+Lighting controls
 *****************
 
 These live in the ``lighting`` sub-menu of the surface controls.
@@ -200,7 +200,7 @@ See :doc:`/features/bumpy_flatmap` for how unfolding drives these,
 and for the ``bumpy_flatmap`` relief.
 
 
-Overlay Controls
+Overlay controls
 ****************
 
 ======= ===================

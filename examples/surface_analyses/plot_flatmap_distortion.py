@@ -58,7 +58,7 @@ cortex.quickshow(metric_dist, with_rois=False, with_labels=False)
 
 
 # Both of these distortion metrics can also be fetched easily via the pycortex
-# database
+# filestore (``cortex.db``)
 
 # these also return Vertex objects like those we created above
 areal_dist_2 = cortex.db.get_surfinfo(subject, "distortion", dist_type="areal")

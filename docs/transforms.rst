@@ -1,8 +1,8 @@
 Transforms
 ==========
 
-The anatomical surfaces in the :doc:`database` and a functional scan don't
-start out in the same coordinate space. A :term:`transform <xfm / transform>`
+The anatomical surfaces in the :doc:`filestore <database>` and a functional
+scan don't start out in the same coordinate space. A :term:`transform`
 records the mapping between them: an **affine** matrix that always goes
 from the subject's **fiducial** surface space to one functional scan's space.
 Each transform belongs to one subject and has a name, unique for that
@@ -13,13 +13,13 @@ Two representations of the same transform are stored, and they answer two
 different questions:
 
 * **magnet** space is the transform expressed in the scanner's physical
-  ("magnet isocenter") coordinates, as recorded in the Nifti header
+  ("magnet isocenter") coordinates, as recorded in the NIfTI header
   (``nibabel``'s ``affine``). It's the representation you'd use if you
   needed to relate this transform to another scan's own affine, since it's
   anchored to a physical frame rather than to any one file's array
   indexing.
 * **coord** space is the same transform expressed directly in terms of
-  voxel *indices* of the reference EPI file, so pycortex can look up "which
+  voxel *indices* of the :term:`reference image`, so pycortex can look up "which
   voxel does this surface point fall into" without going through a
   physical-coordinate round trip for every lookup. This is the
   representation used for :doc:`mask <masks>` generation,
@@ -41,7 +41,7 @@ Each transform lives in its own directory in the :doc:`filestore <database>`,
 
 * ``matrices.xfm``: a JSON file with two 4x4 matrices, under the keys
   ``magnet`` and ``coord``.
-* ``reference.nii.gz``: a copy of the reference (EPI) volume the transform
+* ``reference.nii.gz``: a copy of the reference image (usually EPI) the transform
   was computed against. Any image nibabel can read is accepted and converted
   to NIfTI; for a 4D image only the first volume is kept. Storing it allows
   visual validation and tweaking of the alignment using :doc:`align`.
@@ -49,7 +49,7 @@ Each transform lives in its own directory in the :doc:`filestore <database>`,
   transform. ``save_xfm`` refuses to change a transform that already has
   masks, since they were computed from the old alignment.
 
-For a runnable example that loads a transform's ``magnet`` affine and reference volume, then uses the derived ``coord``-space mask to build a :class:`cortex.Volume`, see :ref:`sphx_glr_auto_examples_utils_plot_mask_and_transform.py`.
+For a runnable example that loads a transform's ``magnet`` affine and reference image, then uses the derived ``coord``-space mask to build a :class:`cortex.Volume`, see :ref:`sphx_glr_auto_examples_utils_plot_mask_and_transform.py`.
 
 
 Accessing transforms

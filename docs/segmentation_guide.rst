@@ -11,7 +11,7 @@ problem already solved by dedicated tools. It wraps FreeSurfer_, which
 performs the segmentation and produces per-vertex-corresponding pial/white
 matter surfaces automatically (imperfectly — manual correction is usually
 still needed, covered below). What pycortex *does* own is everything
-downstream of that: importing the result into the :doc:`database`, and
+downstream of that: importing the result into the :doc:`filestore <database>`, and
 :doc:`cutting and flattening <flattening>` the surface. This page describes
 how to do the segmentation using FreeSurfer.
 
@@ -20,7 +20,7 @@ how to do the segmentation using FreeSurfer.
 
 
 
-**Unpacking Data, Importing data, & Starting Freesurfer Unpacking Data**
+**Unpacking Data, Importing data, & Starting FreeSurfer Unpacking Data**
 
 If you have raw data, you want to unpack the .tar back to multiple dcm files. To do this, into terminal type:
 
@@ -32,7 +32,7 @@ If possible, you want to proceed with MEMPRAGE RMS data.
 
 
 
-Starting & Setting up Freesurfer
+Starting & setting up FreeSurfer
 ##################################
 
 
@@ -42,12 +42,12 @@ To open freesurfer:
 For example:
     ``/auto/myfolder/freesurfer/SetUpFreeSurfer.sh``
 
-Create a "subjects" directory. If a "subjects" directory doesn't exist, make one in the FreeSurfer directory. Freesurfer is finicky about directories, so this step is crucial.
+Create a "subjects" directory. If a "subjects" directory doesn't exist, make one in the FreeSurfer directory. FreeSurfer is finicky about directories, so this step is crucial.
 
 
 
 
-Importing Data Into Freesurfer
+Importing data into FreeSurfer
 #################################
 
 After you've unpacked the raw data, there are 2 ways to choose from to import your data to into freesurfer:
@@ -57,7 +57,7 @@ After you've unpacked the raw data, there are 2 ways to choose from to import yo
 For example:
     ``recon-all -i ./000000-01-1.dcm -s Subject``
 
-In this case, you just give Freesurfer the name of the very first dicom file in the directory, and it will find the rest of them.
+In this case, you just give FreeSurfer the name of the very first dicom file in the directory, and it will find the rest of them.
 
 **2. Using .nii or .mgz files:** you can type:
     ``recon-all -i /name/name/name/name/name.nii -s <subject_name>``
@@ -69,10 +69,10 @@ The '-s Subject' portion creates a folder, in this case a folder titled "Subject
 
 
 
-Creating Pial & White Matter Surfaces
+Creating pial & white matter surfaces
 ###########################################
 
-Now that the anatomical data for your subject has been imported into Freesurfer and a new
+Now that the anatomical data for your subject has been imported into FreeSurfer and a new
 directory has been created, you next want to run a command called autorecon1 to separate
 the brain from the rest of the anatomy (eyes, muscle, etc.), and then manually check for and
 correct potential errors. Next, you will need to determine the surfaces of the brain – both the
@@ -80,7 +80,7 @@ pial surface as well as the white matter. This is done using the command autorec
 Following this, you will manually make edits to these newly created surfaces.
 
 
-Autorecon1: Separating Brain from Other Anatomy
+Autorecon1: separating brain from other anatomy
 ***************************************************
 
 The autorecon1 command motion corrects and conforms, normalizes, computes the Talairach transform, and strips the skull. Keep in mind that this command takes approximately 30-40 minutes, so make sure you're ready before running it. To use the command type:
@@ -91,7 +91,7 @@ For example:
     ``recon-all -autorecon1 -s Subject``
 
 
-Manual Edits to the Anatomical
+Manual edits to the anatomical
 --------------------------------
 
 At this stage, you just want to make sure that autorecon1 ran successfully and that large parts
@@ -129,7 +129,7 @@ one of::
 
 
 
-Autorecon2: Creating Surfaces
+Autorecon2: creating surfaces
 ***********************************
 
 Here, you will be creating both white and gray matter surfaces using the autorecon2
@@ -145,7 +145,7 @@ Type in the command:
 
 |
 
-Although at this stage Freesurfer has completed determining where the white matter and pial
+Although at this stage FreeSurfer has completed determining where the white matter and pial
 surfaces are, it is not completely accurate, so next edits have to be made to correct these
 mistakes. This is the most time-consuming part of the brain segmentation.
 

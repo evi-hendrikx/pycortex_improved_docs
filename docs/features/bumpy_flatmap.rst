@@ -17,7 +17,7 @@ white matter and laid flat: thicker where the pia carries more area than the
 white matter beneath it, which is over a gyral crown, and thinner in a sulcal
 fundus. See :class:`cortex.polyutils.FlatSlab` for the quantity and
 :mod:`cortex.polyutils.bumpy` for why it is that one. It costs a few seconds
-per hemisphere and is cached in the subject's database entry like any other
+per hemisphere and is cached in the subject's filestore entry like any other
 surface info.
 
 ``bumpy_flatmap_scale`` exaggerates the relief, and is a slider in the surface

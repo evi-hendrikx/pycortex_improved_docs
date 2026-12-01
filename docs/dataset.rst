@@ -1,11 +1,11 @@
-Data classes
-============
+Dataviews and datasets
+======================
 
 .. currentmodule:: cortex.dataset
 
 A plain array of numbers has no anatomical meaning: pycortex can't tell
 which brain it belongs to or where each value sits. So before plotting, you
-wrap the array in a data object (a *dataview*) that adds:
+wrap the array in a :term:`dataview` that adds:
 
 * the **subject**, whose surfaces the data is shown on;
 * for data in voxel space, the **transform** that lines the functional scan
@@ -29,7 +29,7 @@ To create a dataset manually::
 
     ds = cortex.Dataset(name=(np.random.randn(31, 100, 100), "S1", "fullhead"))
 
-To generate a data view and save it::
+To make a dataview and save it::
 
     dv = cortex.Volume(np.random.randn(31, 100, 100), "S1", "fullhead", cmap="RdBu_r", vmin=-3, vmax=3)
     ds = cortex.Dataset(name=dv)
@@ -39,7 +39,7 @@ Loading data::
 
     ds = cortex.load("test_data.hdf")
 
-If you already have a Nifti file aligned to a transform in the database::
+If you already have a NIfTI file aligned to a transform in the filestore::
 
     dv = cortex.Volume("path/to/nifti_file.nii.gz", "S1", "fullhead")
     cortex.quickshow(dv)
@@ -74,20 +74,20 @@ All dataviews take these additional kwargs:
 
     * **cmap**: colormap name; see :doc:`colormaps`.
     * **vmin** / **vmax**: colormap minimum and maximums, same as in imshow.
-    * **description**: A text description of the data view. This is shown as a subheading in the webgl view.
-    * **priority**: Priority of this data view when included with others in a :class:`Dataset`.
-    * Other kwargs: Additional string-based attributes are saved here. For example, additional quickflat options can be specified here, to be automatically applied during the :func:`cortex.quickflat.make_figure` command. webgl views currently do not support any other view options.
+    * **description**: A text description of the dataview. This is shown as a subheading in the WebGL viewer.
+    * **priority**: Priority of this dataview when included with others in a :class:`Dataset`.
+    * Other kwargs: Additional string-based attributes are saved here. For example, additional quickflat options can be specified here, to be automatically applied during the :func:`cortex.quickflat.make_figure` command. The WebGL viewer currently does not support any other view options.
 
 In all following examples, **kwargs** contains these options.
 
 Volume and Vertex
 ~~~~~~~~~~~~~~~~~
-These are your basic data classes. They have the following call signatures::
+These are the basic dataviews. They have the following call signatures::
 
     vol = cortex.Volume(nparray, subject, xfmname, mask=None, **kwargs)
     vert = cortex.Vertex(nparray, subject, **kwargs)
 
-In addition, there are two classmethods that allow you to define standard empty or random data views::
+In addition, there are two classmethods that allow you to define standard empty or random dataviews::
 
     empty = cortex.Volume.empty(subject, xfmname, **kwargs)
     rand = cortex.Volume.random(subject, xfmname, **kwargs)
@@ -97,7 +97,7 @@ The :class:`Volume` and :class:`Vertex` objects support standard numpy operation
 
     vol = cortex.Volume.empty(subject, xfmname) + 1
 
-:class:`Volume` also accepts masked data: a 1D array (or 2D ``(t, v)`` for a time series) holding only the voxels inside a mask. If the mask isn't saved in the database, pass it with the ``mask`` keyword argument. See :ref:`masked-data`.
+:class:`Volume` also accepts masked data: a 1D array (or 2D ``(t, v)`` for a time series) holding only the voxels inside a mask. If the mask isn't saved in the filestore, pass it with the ``mask`` keyword argument. See :ref:`masked-data`.
 
 See :ref:`sphx_glr_auto_examples_datasets_plot_volume.py`,
 :ref:`sphx_glr_auto_examples_datasets_plot_vertex.py`, and
@@ -140,9 +140,9 @@ examples, and :doc:`colormaps` for how 2D colormaps themselves work.
 
 Dataset
 -------
-Dataset objects hold a dictionary of named dataviews. Their main function is saving data to a standardized HDF5 file. With ``pack=True``, the subjects' surfaces, transforms, masks and overlays are copied from the :doc:`filestore <database>` into the file too, so it can be opened by someone without that subject in their database.
+Dataset objects hold a dictionary of named dataviews. Their main function is saving data to a standardized HDF5 file. With ``pack=True``, the subjects' surfaces, transforms, masks and overlays are copied from the :doc:`filestore <database>` into the file too, so it can be opened by someone without that subject in their own filestore.
 
-In addition, Datasets provide data deduplication. This is especially important for the webgl views, in order to reduce the amount of data transfer between server and client. Deduplication is accomplished using a SHA1 hash of the raw numpy data. This is not a foolproof method, but given the constraints of visualizing volumetric data, additional Numpy attributes do not need to be included in the hash.
+In addition, Datasets provide data deduplication. This is especially important for the WebGL viewer, in order to reduce the amount of data transfer between server and client. Deduplication is accomplished using a SHA1 hash of the raw numpy data. This is not a foolproof method, but given the constraints of visualizing volumetric data, additional Numpy attributes do not need to be included in the hash.
 
 To save data::
 

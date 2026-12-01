@@ -11,7 +11,7 @@ below links to the page that explains it in full.
     subject
         A unique identifier (a string, e.g. ``"S1"``) for one person/brain in
         the pycortex :term:`filestore`. Every surface, transform, mask, and
-        overlay in the database is filed under a subject name. See
+        overlay in the filestore is filed under a subject name. See
         :doc:`database`.
 
     filestore
@@ -21,7 +21,9 @@ below links to the page that explains it in full.
         ``SUBJECTS_DIR`` directly, because it needs several derived,
         pycortex-specific artifacts (flattened surfaces, caches, ROI
         overlays, masks) alongside the anatomical surfaces, and those don't
-        belong inside FreeSurfer's own directory layout. See :doc:`database`.
+        belong inside FreeSurfer's own directory layout. ``cortex.db`` (from
+        the ``cortex.database`` module) is the Python interface to it. See
+        :doc:`database`.
 
     fiducial surface
         The triangular mesh representing the boundary halfway between white
@@ -46,19 +48,34 @@ below links to the page that explains it in full.
         (e.g. what :func:`cortex.quickflat.make_figure` produces). See
         :doc:`flattening`.
 
-    xfm / transform
+    transform
         The affine matrix that maps coordinates from a subject's fiducial
         surface space into the voxel space of one particular functional
         (EPI) scan. A subject can have several transforms (one per
-        functional session/geometry, identified by :term:`xfmname`), because
-        a new functional scan is rarely acquired in exactly the same
-        position as the last one. See :doc:`transforms` and :doc:`align`.
+        functional session/geometry, identified by its
+        :term:`transform name`), because a new functional scan is rarely
+        acquired in exactly the same position as the last one. Abbreviated ``xfm`` in function
+        and file names (``save_xfm``, ``matrices.xfm``). See
+        :doc:`transforms` and :doc:`align`.
 
-    xfmname
-        The name identifying one particular :term:`xfm <xfm / transform>` for a subject (e.g.
-        ``"fullhead"``), distinct from the subject name itself. Passed
-        alongside ``subject`` to most pycortex functions that need to know
-        which functional geometry the data lives in.
+    transform name
+        The name identifying one particular :term:`transform` for a subject
+        (e.g. ``"fullhead"``), distinct from the subject name itself. Passed
+        as ``xfmname`` alongside ``subject`` to most pycortex functions that
+        need to know which functional geometry the data lives in.
+
+    magnet / coord
+        The two forms in which every :term:`transform` is stored. ``magnet``
+        maps anatomical coordinates to the functional scan's scanner (world)
+        coordinates, in millimetres; ``coord`` maps them straight to voxel
+        indices of the :term:`reference image`. Either can be derived from
+        the other with the reference image's affine. See :doc:`transforms`.
+
+    reference image
+        The functional volume a :term:`transform` was computed against,
+        usually the temporal mean of a run. It defines the voxel grid that
+        :class:`cortex.Volume` data and :term:`masks <mask>` must match, and
+        is stored with the transform. See :doc:`transforms` and :doc:`align`.
 
     mask
         A boolean array selecting which voxels of a functional volume count
@@ -68,6 +85,12 @@ below links to the page that explains it in full.
         (``'nearest'``, ``'thin'``, ``'cortical'``, ``'line_nearest'``,
         ``'thick'``), trading off how close a voxel must be to the surface
         to count. See :doc:`masks`.
+
+    mapper
+        A precomputed sparse matrix, for one subject and :term:`transform`,
+        that turns a ``Volume`` into a ``Vertex`` by combining voxel values
+        onto each vertex. Not needed to plot volume data, which uses
+        :term:`pixel-wise sampling` instead. See :doc:`mapping`.
 
     pixel-wise sampling
         Pycortex's method of mapping functional volume data onto the
@@ -79,22 +102,23 @@ below links to the page that explains it in full.
         images, especially for densely-sampled or high-resolution
         functional data (Gao et al., 2015 — see :doc:`overview`).
 
-    CTM
-        `OpenCTM <http://openctm.sourceforge.net/>`_, a compressed
-        triangle-mesh file format. Pycortex caches surface geometry as CTM
-        files (a "ctmpack": geometry + JSON limits + SVG overlay) so the
-        WebGL viewer can load large meshes quickly in the browser. See
-        :doc:`database`.
+    dataview
+        The object every plotting function takes: your data wrapped together
+        with its subject, (for volume data) its :term:`transform name`, and
+        display settings such as the colormap. :term:`Volume` and
+        :term:`Vertex` are the basic dataviews; ``Volume2D``/``Vertex2D``
+        and ``VolumeRGB``/``VertexRGB`` are the 2D-colormap and RGB
+        variants. See :doc:`dataset`.
 
     Volume
-        A :class:`cortex.Volume` object: functional data still indexed in
-        3D/4D voxel space, paired with a subject, an :term:`xfmname`,
-        and colormap settings. Use a ``Volume`` when your data lives on a
-        voxel grid (the common case for raw or lightly-processed fMRI
-        data).
+        A :class:`cortex.Volume` :term:`dataview`: functional data still
+        indexed in 3D/4D voxel space, paired with a subject, a
+        :term:`transform name`, and colormap settings. Use a ``Volume`` when
+        your data lives on a voxel grid (the common case for raw or
+        lightly-processed fMRI data).
 
     Vertex
-        A :class:`cortex.Vertex` object: functional data already indexed
+        A :class:`cortex.Vertex` :term:`dataview`: functional data already indexed
         per-vertex on the cortical surface mesh rather than per-voxel. Use
         a ``Vertex`` when your data was computed on the surface already
         (e.g. after mapping a ``Volume`` with ``Volume.map`` or a
@@ -102,15 +126,23 @@ below links to the page that explains it in full.
         the volume-to-surface sampling step entirely.
 
     Dataset
-        A :class:`cortex.Dataset`: a named collection of ``Volume``/
-        ``Vertex`` objects (and their 2D/RGB variants) bundled together and
-        saved to a single ``.hdf`` file, so a full set of results can be
-        loaded and shared as one object.
+        A :class:`cortex.Dataset`: a named collection of
+        :term:`dataviews <dataview>` bundled together and saved to a single
+        ``.hdf`` file, so a full set of results can be loaded and shared as
+        one object.
 
-    ROI overlay
-        A named region of interest, drawn as a closed path in an
-        ``overlays.svg`` file (edited in Inkscape) and stored per
-        subject rather than per functional dataset. See :doc:`rois`.
+    overlays.svg
+        The per-subject SVG file, drawn on top of the flatmap and edited in
+        Inkscape, that holds the subject's ROIs (named closed paths), sulci
+        and :term:`cutouts <cutout>`. Because it is stored per subject rather
+        than per functional dataset, one ROI drawing applies to every dataset
+        for that subject. See :doc:`rois`.
+
+    cutout
+        A region drawn in the ``cutouts`` layer of :term:`overlays.svg`, used
+        to clip a flatmap to just that part of the cortex (the ``cutout``
+        argument of :func:`cortex.quickflat.make_figure`). See
+        :doc:`quickflat`.
 
     dropout
         Loss of EPI (functional) signal in a region, typically near air/

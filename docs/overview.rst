@@ -41,18 +41,19 @@ A quick overview of the data flow
 ---------------------------------
 
 Pycortex treats functional data as a plain array with no built-in
-anatomical meaning. A :term:`transform <xfm / transform>` records how one
-scan's voxel grid lines up with a subject's cortical surface, and a
-:term:`mask` (see :doc:`masks`) narrows the array to voxels near the
-cortex without modifying the data. Phase 1 puts this mapping in place;
-Phase 2 uses it to display your data.
+anatomical meaning. A :term:`transform` records how one scan's voxel grid
+lines up with a subject's cortical surface. Optionally, a :term:`mask`
+(see :doc:`masks`) narrows the array to voxels near the cortex without
+modifying the data. Phase 1 puts this mapping in place; Phase 2 uses it to
+display your data.
 
 
 **Phase 1: one-time setup, per subject**
 
-Get a subject's surfaces and at least one functional-to-anatomical
-transform into the :term:`filestore`, in the layout :doc:`database`
-expects (minimal example: :ref:`minimal-filestore-contents`).
+Get a subject's surfaces and at least one transform (from the anatomy to a
+functional scan) into the :term:`filestore`, in the layout
+:doc:`filestore <database>` page describes (minimal example:
+:ref:`minimal-filestore-contents`).
 
 How you get there depends on what you already have; see
 :doc:`importing_other_software` for FreeSurfer, fMRIPrep, HCP, fsaverage,
@@ -65,11 +66,11 @@ pycortex does)**
 
 .. code-block:: text
 
-    functional data (a voxel array) + a mask
-            │  Combine the subject + transform + mask to
-            │  create a cortex.Volume or cortex.Vertex object
+    functional data (a voxel array, optionally masked)
+            │  Wrap it in a dataview with the subject and
+            │  transform name (vertex data: subject only)
             ▼
-    cortex.Volume  or  cortex.Vertex
+    cortex.Volume  or  cortex.Vertex  (dataviews)
             │  (VolumeRGB / Volume2D and their Vertex counterparts, for
             │  precomputed colors or two or three jointly-colormapped quantities)
             │
@@ -80,7 +81,7 @@ pycortex does)**
             │           :doc:`rois` and :doc:`colormaps`
             │
             └──► cortex.webshow  (= webgl.show; also webgl.make_static)
-                     -> interactive viewer in a browser: drag between
+                     -> interactive WebGL viewer in a browser: drag between
                         folded/inflated/flattened, switch datasets and
                         colormaps live, save/restore viewpoints, play
                         back time-series data — see :doc:`webgl`

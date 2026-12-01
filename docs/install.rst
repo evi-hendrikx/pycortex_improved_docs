@@ -39,7 +39,7 @@ For an explanation of what ``Volume``, ``webshow``, and the ``"fullhead"`` trans
 
 .. _IPython: http://www.ipython.org/
 
-Basic Configuration
+Basic configuration
 -------------------
 On first import, pycortex creates a configuration file in your user directory, which allows you to specify additional options, including the location of the :doc:`filestore <database>` that holds your subjects. In Linux, this user configuration file is located in :file:`~/.config/pycortex/options.cfg`.
 You can check the location of the config file by running::
@@ -52,7 +52,7 @@ If you want to move the filestore, you need to update the config file::
    [basic]
    filestore=/abs/path/to/filestore
 
-Optional Dependencies
+Optional dependencies
 ---------------------
 For some functionality, you will also need to install Inkscape_, using whatever method is appropriate for your system.
 

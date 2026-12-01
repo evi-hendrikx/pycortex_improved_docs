@@ -1,5 +1,5 @@
-Subject database
-================
+The filestore
+=============
 
 Pycortex keeps everything it knows about a subject (surfaces,
 :doc:`transforms <transforms>`, :doc:`masks <masks>`, ROI/sulcus overlays
@@ -17,8 +17,8 @@ another location in your ``options.cfg`` file. To find it::
     import cortex
     cortex.database.default_filestore
 
-Example subject database entry
-------------------------------
+Example filestore entry
+-----------------------
 
 Here is an example entry into the filestore...
 
@@ -92,10 +92,10 @@ To produce these files, see :doc:`importing_other_software`.
 
 .. _database-access:
 
-Browsing the database
----------------------
+Browsing the filestore from Python
+----------------------------------
 
-``cortex.db`` is the entry point to the filestore. Each kind of data has a
+``cortex.db`` is the Python interface to the filestore. Each kind of data has a
 ``get_*`` function::
 
     import cortex

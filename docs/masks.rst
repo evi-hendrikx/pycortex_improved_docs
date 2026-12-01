@@ -7,7 +7,7 @@ those voxels is much cheaper than modeling the whole volume. A mask is a
 boolean ``(z, y, x)`` array on the transform's reference grid, cached in the
 transform's directory as ``mask_{type}.nii.gz``.
 
-For a worked example of what a mask looks like against its reference volume,
+For a worked example of what a mask looks like against its reference image,
 and how it turns a 1D array of per-voxel values into a :class:`cortex.Volume`,
 see :ref:`sphx_glr_auto_examples_utils_plot_mask_and_transform.py`.
 
@@ -70,7 +70,7 @@ series. It finds the mask by looking for a saved mask of this transform with
 the same number of voxels. If there is none, pass ``mask=``, either the
 boolean array or the name of a mask type. Unmasking only works with exactly
 the mask the data was made with, which is why custom masks are best saved
-in the database.
+in the filestore.
 
 
 Saving a custom mask
@@ -81,6 +81,6 @@ Saving a custom mask
     import cortex
     cortex.db.save_mask(subject, xfmname, masktype, mask)
 
-``mask`` must have the shape of the transform's reference volume. The mask
+``mask`` must have the shape of the transform's reference image. The mask
 is saved as ``mask_{masktype}.nii.gz``; ``save_mask`` refuses to overwrite
 an existing mask of the same type.

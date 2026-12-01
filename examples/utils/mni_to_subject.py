@@ -40,6 +40,6 @@ subject_data = mni.transform_mni_to_subject('S1', 'fullhead',
 subject_data_vol = mni_data.get_fdata() # the actual array, shape=(100,100,31)
 
 # That was the manual method. pycortex can also cache these transforms for you
-# if you get them using the pycortex database
+# if you get them using the pycortex filestore
 s1_to_mni_db = cortex.db.get_mnixfm('S1', 'fullhead')
 # this is the same as s1_to_mni, but will return instantly on subsequent calls
