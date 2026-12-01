@@ -15,10 +15,11 @@ cortex. In the viewer you can:
 - select points by clicking on them
 - switch between colormaps
 
-.. seealso::
+.. Hidden until pycortex-roidraw is finalized:
+   .. seealso::
 
-   You can draw, edit, and export ROIs directly in the WebGL viewer with the
-   :doc:`pycortex-roidraw </roidraw>` add-on.
+      You can draw, edit, and export ROIs directly in the WebGL viewer with the
+      :doc:`pycortex-roidraw </roidraw>` add-on.
 
 
 Opening a viewer

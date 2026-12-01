@@ -1,3 +1,8 @@
+:orphan:
+
+.. Not in the sidebar until pycortex-roidraw is finalized. To restore, remove
+   :orphan: above and add "roidraw" after "rois" in index.rst.
+
 In-browser ROI and sulcus drawing
 =================================
 

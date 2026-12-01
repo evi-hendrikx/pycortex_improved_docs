@@ -17,9 +17,7 @@ definitions require.
 
 Pycortex instead defines ROIs as closed paths drawn directly on a
 subject's flattened cortical surface, saved as layers in an
-``overlays.svg`` file and edited with Inkscape (or, interactively in the
-browser, with `pycortex-roidraw <https://github.com/gallantlab/pycortex-roidraw>`_
-— see :doc:`roidraw`). Drawing on the flatmap means you're always looking
+``overlays.svg`` file and edited with Inkscape. Drawing on the flatmap means you're always looking
 at the whole cortex at once with no folds hiding parts of the boundary you
 care about, and a hand-drawn boundary respects anatomical continuity in a
 way an automatic threshold can't. Because the SVG lives on the subject
@@ -30,6 +28,11 @@ the rest of a subject's stored data. From the drawn outline, pycortex can
 derive both a volumetric mask (for restricting analyses to voxels inside
 an ROI) and a set of surface vertex indices (for surface-based analyses),
 so the same hand-drawn boundary works for either representation.
+
+.. Hidden until pycortex-roidraw is finalized. Restore in the paragraph above,
+   after "edited with Inkscape":
+   (or, interactively in the browser, with `pycortex-roidraw
+   <https://github.com/gallantlab/pycortex-roidraw>`_ — see :doc:`roidraw`)
 
 Where ROIs are stored
 ---------------------
@@ -71,8 +74,9 @@ Call ``add_roi`` again for each contrast or ROI. ``add_path=False`` adds
 only the image, without a new ROI sub-layer; ``open_inkscape=False`` adds
 it without opening Inkscape.
 
-To draw ROIs and sulci in the WebGL viewer instead, without Inkscape, see
-:doc:`roidraw`.
+.. Hidden until pycortex-roidraw is finalized:
+   To draw ROIs and sulci in the WebGL viewer instead, without Inkscape, see
+   :doc:`roidraw`.
 
 
 Using ROIs

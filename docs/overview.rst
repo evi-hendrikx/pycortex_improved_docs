@@ -82,8 +82,7 @@ pycortex does)**
             └──► cortex.webshow  (= webgl.show; also webgl.make_static)
                      -> interactive viewer in a browser: drag between
                         folded/inflated/flattened, switch datasets and
-                        colormaps live, draw ROIs/sulci in-browser (see
-                        :doc:`roidraw`), save/restore viewpoints, play
+                        colormaps live, save/restore viewpoints, play
                         back time-series data — see :doc:`webgl`
 
 For a single script that runs this whole diagram using only the bundled
@@ -92,8 +91,8 @@ For a single script that runs this whole diagram using only the bundled
 
 **Phase 3: have fun exploring!**
 
-Once the basics work, the Example and Features section of the sidebar collect
-optional extras. Recently added features include:
+Once the basics work, the Features section of the sidebar collects
+optional extras and the example gallery. Recently added features include:
 
 * :doc:`features/camera_views_animations` — jump to standard or saved
   camera views, and build keyframe animations rendered frame by frame.

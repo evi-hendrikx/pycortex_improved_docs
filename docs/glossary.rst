@@ -108,9 +108,7 @@ below links to the page that explains it in full.
 
     ROI overlay
         A named region of interest, drawn as a closed path in an
-        ``overlays.svg`` file (edited in Inkscape, or interactively in the
-        browser via `pycortex-roidraw
-        <https://github.com/gallantlab/pycortex-roidraw>`_) and stored per
+        ``overlays.svg`` file (edited in Inkscape) and stored per
         subject rather than per functional dataset. See :doc:`rois`.
 
     dropout
