@@ -85,8 +85,8 @@ pycortex does)**
                         colormaps live, save/restore viewpoints, play
                         back time-series data — see :doc:`webgl`
 
-For a single script that runs this whole diagram using only the bundled
-``S1`` subject, see
+For the steps with code, see :doc:`plotting`. For a single script that
+runs this whole diagram using only the bundled ``S1`` subject, see
 :ref:`sphx_glr_auto_examples_quickstart_plot_pipeline_overview.py`.
 
 **Phase 3: have fun exploring!**

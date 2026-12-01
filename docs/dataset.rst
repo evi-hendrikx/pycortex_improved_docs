@@ -3,7 +3,19 @@ Data classes
 
 .. currentmodule:: cortex.dataset
 
-Pycortex's data classes pair a data array with the subject (and, for volumes, the transform) it belongs to, plus display settings such as the colormap. Every plotting function takes them. A :class:`Dataset` collects several of them and saves them to an HDF5 file.
+A plain array of numbers has no anatomical meaning: pycortex can't tell
+which brain it belongs to or where each value sits. So before plotting, you
+wrap the array in a data object (a *dataview*) that adds:
+
+* the **subject**, whose surfaces the data is shown on;
+* for data in voxel space, the **transform** that lines the functional scan
+  up with those surfaces (see :doc:`transforms`);
+* display settings such as the colormap and its range.
+
+Every plotting function takes these objects. Which class to use depends on
+whether your data is still in voxel space or already has one value per
+vertex; see :ref:`dataviews`. A :class:`Dataset` collects several
+dataviews and saves them to an HDF5 file.
 
 Quickstart
 ----------
@@ -31,6 +43,8 @@ If you already have a Nifti file aligned to a transform in the database::
 
     dv = cortex.Volume("path/to/nifti_file.nii.gz", "S1", "fullhead")
     cortex.quickshow(dv)
+
+.. _dataviews:
 
 Dataviews
 ---------

@@ -32,7 +32,7 @@ already have:
    * - Surfaces from FreeSurfer, fMRIPrep, HCP, fsaverage or another tool
      - :doc:`importing_other_software`
    * - A pycortex subject and functional data
-     - :doc:`align`, then :doc:`dataset`
+     - :doc:`align`, then :doc:`plotting`
    * - Data in a ``Volume`` or ``Vertex``, ready to plot
      - :doc:`quickflat` or :doc:`webgl`
    * - A function name to look up
@@ -71,6 +71,7 @@ already have:
    :hidden:
    :caption: Visualizing data
 
+   plotting
    dataset
    quickflat
    webgl

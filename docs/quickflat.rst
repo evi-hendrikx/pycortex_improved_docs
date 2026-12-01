@@ -28,6 +28,8 @@ to draw into it, e.g. to combine several flatmaps in one figure.
 See :ref:`sphx_glr_auto_examples_quickflat_plot_make_figure.py`.
 
 
+.. _quickflat-layers:
+
 Layers
 ------
 
