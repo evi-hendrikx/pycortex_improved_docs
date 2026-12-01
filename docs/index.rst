@@ -59,11 +59,12 @@ already have:
    subject_setup
    segmentation_guide
    importing_other_software
-   flattening
    align
-   transforms
-   masks
-   database
+   flattening
+   rois
+
+.. In-browser ROI drawing (pycortex-roidraw) is not finalized yet. To restore,
+   add "roidraw" after "rois" above and remove :orphan: from roidraw.rst.
 
 .. toctree::
    :maxdepth: 2
@@ -71,7 +72,6 @@ already have:
    :caption: Visualizing data
 
    dataset
-   mapping
    quickflat
    webgl
    colormaps
@@ -79,25 +79,21 @@ already have:
 .. toctree::
    :maxdepth: 2
    :hidden:
-   :caption: ROIs
+   :caption: Core concepts
 
-   rois
-   roidraw
-
-.. toctree::
-   :maxdepth: 2
-   :hidden:
-   :caption: Example gallery
-
-   auto_examples/index
+   database
+   transforms
+   masks
+   mapping
 
 .. toctree::
    :maxdepth: 2
    :hidden:
    :caption: Features
 
-   features/camera_views_animations
-   features/bumpy_flatmap
+   Camera views and animations (NEW!) <features/camera_views_animations>
+   Bumpy flatmap (NEW!) <features/bumpy_flatmap>
+   auto_examples/index
 
 .. toctree::
    :maxdepth: 2
