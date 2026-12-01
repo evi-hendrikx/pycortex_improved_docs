@@ -2,6 +2,10 @@
 Surface segmentation
 ====================
 
+This is step 1 of :doc:`subject_setup`. If you already have surfaces from
+FreeSurfer, fMRIPrep, HCP or another tool, skip this page and see
+:doc:`importing_other_software`.
+
 Pycortex does not implement its own segmentation — that's a hard, mature
 problem already solved by dedicated tools. It wraps FreeSurfer_, which
 performs the segmentation and produces per-vertex-corresponding pial/white

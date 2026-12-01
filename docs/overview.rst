@@ -1,9 +1,7 @@
 Overview: what pycortex is for
 ===============================
 
-This page is the "start here." It explains the problem pycortex solves,
-gives you a mental model of its main pieces and how data flows between
-them, and ends with pointers to a working demo and the example gallery.
+Start here: what pycortex is for and how data flows through it.
 To find the right page for whatever you're trying to do, see
 :ref:`which-page`. If a term below is unfamiliar, check the :doc:`glossary`.
 
@@ -25,44 +23,36 @@ FMRI data is a 3D grid of voxels, changing over time. Scrolling through 2D
 slices makes it hard to build a mental map of activity across the whole,
 deeply folded cortex, and "glass brain" projections that show everything
 at once throw away exactly the location information you need to say
-*where* on the cortex something happened. Rendering the data on a 3D surface mesh helps, 
+where on the cortex something happened. Rendering the data on a 3D surface mesh helps, 
 but the usual approach can blur or misplace detail wherever the mesh's vertices happen 
 to be sparse.
 Pycortex instead uses **pixel-wise sampling** for a visibly crisper, more
 faithful image.
 
-Pycortex lets you move interactively between the folded,
-inflated, and flattened views of the same surface. Being able
-to morph between them live allows you to reap benefits of all views.
-You can build intuition for *where on the folded brain* a
-feature on the flatmap actually lives while also seeing the whole cortex at once.
+Morphing live between the folded, inflated and flattened views of the
+same surface lets you see the whole cortex at once while keeping track of
+where on the folded brain a flatmap feature lives.
 
 This reasoning is laid out in more technical depth in
 the :ref:`pycortex paper <citation>`.
 
 
-The core mental model
-----------------------
+A quick overview of the data flow
+---------------------------------
 
 Pycortex treats functional data as a plain array with no built-in
 anatomical meaning. A :term:`transform <xfm / transform>` records how one
-particular scan's voxel grid lines up with a subject's own cortical
-surface, and a :term:`mask` (see :doc:`masks`) narrows that
-array down to the voxels near the cortex without ever modifying the data
-itself. That's why Phase 1 below is about getting surfaces and a
-transform into the :term:`filestore` — pycortex needs that mapping in
-place before it can put your numbers on the right piece of cortex.
+scan's voxel grid lines up with a subject's cortical surface, and a
+:term:`mask` (see :doc:`masks`) narrows the array to voxels near the
+cortex without modifying the data. Phase 1 puts this mapping in place;
+Phase 2 uses it to display your data.
 
 
 **Phase 1: one-time setup, per subject**
 
-Pycortex is for taking a data array that you
-have and displaying it, richly and interactively, on the
-cortical surface. The setup phase exists purely to make that display
-phase possible by getting a subject's surfaces and at
-least one functional-to-anatomical transform into the pycortex
-:term:`filestore` in the layout :doc:`database` expects. An example of this 
-minimal layout is given in :ref:`minimal-filestore-contents`.
+Get a subject's surfaces and at least one functional-to-anatomical
+transform into the :term:`filestore`, in the layout :doc:`database`
+expects (minimal example: :ref:`minimal-filestore-contents`).
 
 How you get there depends on what you already have; see
 :doc:`importing_other_software` for FreeSurfer, fMRIPrep, HCP, fsaverage,
@@ -96,9 +86,8 @@ pycortex does)**
                         :doc:`roidraw`), save/restore viewpoints, play
                         back time-series data — see :doc:`webgl`
 
-The Phase 2 options above are only a summary; :doc:`auto_examples/index` has real, runnable code for most of
-them. For a single script that runs this whole diagram top to bottom
-using nothing but the bundled ``S1`` subject, see
+For a single script that runs this whole diagram using only the bundled
+``S1`` subject, see
 :ref:`sphx_glr_auto_examples_quickstart_plot_pipeline_overview.py`.
 
 **Phase 3: have fun exploring!**

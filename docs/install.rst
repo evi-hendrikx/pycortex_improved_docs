@@ -1,6 +1,9 @@
 Installation
 ============
 
+Necessities
+-------------------
+
 To install the stable release version of pycortex, do the following::
 
     # First, install some required dependencies
@@ -10,27 +13,16 @@ To install the stable release version of pycortex, do the following::
 
 
 If you wish to install the development version of pycortex, you can install it directly from Github.
-
 To do so, replace the second install line above with the following::
 
     # Install development version of pycortex from github
     pip install -U git+https://github.com/gallantlab/pycortex.git
 
-Optional Dependencies
----------------------
-For some functionality, you will also need to install Inkscape_, using whatever method is appropriate for your system.
-
-On Mac OS X you will also need to enable access to Inkscape on the command line, see these instructions_.
-
-.. _Inkscape: https://inkscape.org/en/
-.. _instructions: http://wiki.inkscape.org/wiki/index.php/Mac_OS_X#Inkscape_command_line
 
 Demo
 ----
 To test if your install went well, you can run the pycortex demo.
-
 Pycortex is best used with IPython_
-
 If you do not already have IPython, you can install it by running::
 
     pip install ipython
@@ -50,7 +42,6 @@ For an explanation of what ``Volume``, ``webshow``, and the ``"fullhead"`` trans
 Basic Configuration
 -------------------
 On first import, pycortex creates a configuration file in your user directory, which allows you to specify additional options, including the location of the :doc:`filestore <database>` that holds your subjects. In Linux, this user configuration file is located in :file:`~/.config/pycortex/options.cfg`.
-
 You can check the location of the config file by running::
 
     import cortex
@@ -61,6 +52,16 @@ If you want to move the filestore, you need to update the config file::
    [basic]
    filestore=/abs/path/to/filestore
 
+Optional Dependencies
+---------------------
+For some functionality, you will also need to install Inkscape_, using whatever method is appropriate for your system.
+
+On Mac OS X you will also need to enable access to Inkscape on the command line, see these instructions_.
+
+.. _Inkscape: https://inkscape.org/en/
+.. _instructions: http://wiki.inkscape.org/wiki/index.php/Mac_OS_X#Inkscape_command_line
+
+
 Troubleshooting
 ----------------
 
@@ -68,6 +69,11 @@ pycortex itself is pure Python, but several features shell out to
 external neuroimaging tools it doesn't bundle — FreeSurfer, FSL, Blender,
 Inkscape. Most install problems people actually hit are one of these:
 
+* ``pip install`` or ``import cortex`` failing — check your Python
+  version. pycortex supports Python 3.10 to 3.14. On 3.9 and older,
+  ``import cortex.webgl`` fails. On 3.15, ``pip install`` currently fails
+  because ``h5py`` and ``numexpr`` have no 3.15 wheels yet, so pip tries
+  to compile them from source (``h5py`` needs the HDF5 C library).
 * ``KeyError: 'SUBJECTS_DIR'`` (or a FreeSurfer command failing oddly) —
   FreeSurfer-backed functions like :doc:`segmentation_guide`'s
   ``cortex.segment.edit_segmentation`` and :doc:`align`'s
