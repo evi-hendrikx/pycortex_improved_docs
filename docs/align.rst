@@ -55,8 +55,8 @@ instead, call ``cortex.align.automatic_fsl`` with the same arguments.
 
 When it finishes, ``cortex.align.automatic`` prints a "mincost" quality
 score (0 to 1, lower is better; values under ~0.5 indicate a good
-registration) — but treat that as a sanity check, not a substitute for
-looking at the result yourself in the :ref:`manual aligner <manual-alignment>`.
+registration). Treat that as a sanity check, not a substitute for
+:ref:`looking at the result yourself <align-check>`.
 
 Both ``cortex.align.automatic`` and ``cortex.align.automatic_fsl`` accept a
 ``noclean`` argument (``bool``, default ``False``). Intermediate files
@@ -65,14 +65,32 @@ alignment finishes; pass ``noclean=True`` to keep them there instead
 (useful for debugging), in which case the function returns the temp
 directory's path.
 
-Automatically tweaking alignments
----------------------------------
-In theory, a pre-existing alignment can be tweaked automatically.
-Like ``cortex.align.automatic_fsl``, this is done via FSL BBR.
-In practice, the search range is too big to be reliably useful, and tweaking should usually be done using manual alignment instead.
-::
+.. _align-check:
 
-    cortex.align.autotweak('S1', 'example-transform')
+Checking the alignment
+----------------------
+
+Look at every new alignment before using it. The quickest check is a
+flatmap of the reference image itself, through the new transform::
+
+    vol = cortex.Volume('./ref-image.nii.gz', 'S1', 'example-transform')
+    cortex.quickshow(vol, recache=True)
+
+Neighbouring voxels of a real EPI volume have similar intensities, so a good
+alignment shows a smooth gradient across the cortex. A bad one samples the
+reference at the wrong places, and the flatmap looks patchy, with many
+voxels starkly different from their neighbours; fix it with
+:ref:`manual alignment <manual-alignment>`. ``recache=True`` makes the
+flatmap use the current transform after you have re-aligned it under the
+same name (see :doc:`quickflat`).
+
+See :ref:`sphx_glr_auto_examples_quickstart_plot_check_alignment.py` for a
+runnable version of this check on the bundled ``S1`` subject's ``fullhead``
+transform, which shows what a good alignment looks like.
+
+``cortex.align.autotweak('S1', 'example-transform')`` tweaks an existing
+alignment automatically with FSL BBR, but its search range is too big to be
+reliably useful; adjust the alignment by hand instead.
 
 .. _manual-alignment:
 
@@ -99,7 +117,8 @@ surface file to use for the outline (``'white'`` by default, or
 ``'smoothwm'``).
 
 Use FreeView's own tools to nudge the registration until the surface
-contours hug the reference image's gray/white matter boundary. When
+contours hug the reference image's gray/white matter boundary. Deep sulci
+make good landmarks. When
 you're done, **save the registration** — FreeView will want to write it
 somewhere in a temporary ``fsalign_...`` directory pycortex just created;
 save it there under the name pycortex tells you to use (``register.lta``
@@ -124,27 +143,3 @@ A few other arguments:
    ``cortex.align.fs_manual`` is a deprecated alias kept only for backward
    compatibility — it just calls ``cortex.align.manual`` and will be
    removed in a future release. Use ``cortex.align.manual`` directly.
-
-Tips for aligning the brain
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-* The really deep sulci work great as landmarks to align stuff up.
-* To check how well the brain is aligned, make a flatmap out of the
-  reference image itself using the new transform. Since the reference
-  image is a real EPI volume, adjacent voxels should have similar
-  intensities — a good alignment carries that smoothness onto the
-  flatmap as a smooth gradient across the cortical surface. A bad
-  alignment instead samples the reference at the wrong locations, so
-  neighbouring surface vertices end up pulling from unrelated voxels and
-  the flatmap looks patchy/speckled instead::
-
-    vol = cortex.Volume('./ref-image.nii.gz', 'S1', 'example-transform')
-    cortex.quickshow(vol)
-
-  Smooth gradient across the brain → good alignment. A lot of voxels
-  starkly different from their neighbours → revisit the alignment (see
-  :ref:`manual alignment <manual-alignment>` above).
-
-  See :ref:`sphx_glr_auto_examples_quickstart_plot_check_alignment.py` for a
-  runnable version of this check (against the bundled ``S1`` subject's
-  already-good ``fullhead`` transform, so you can see what "smooth
-  gradient" actually looks like before judging one of your own).

@@ -1,33 +1,16 @@
 Surface-defined ROIs
 ====================
 
-A region of interest is usually defined one of two ways: by thresholding a
-statistical map (e.g. "all voxels where this contrast is significant"), or
-by hand, based on known anatomical/functional landmarks (e.g. retinotopic
-visual field maps, which are identified by finding reversals in the
-mapping between visual field position and cortical location). Thresholded
-ROIs computed directly in volume space tend to produce noisy, spatially
-discontinuous blobs that ignore the anatomy — a few stray significant
-voxels here, a gap there — because the statistic doesn't know it's
-supposed to respect the folded shape of the cortical sheet. And volumetric
-ROIs generally don't give you an easy way to *draw* a boundary by eye based
-on a spatial pattern (like a hemifield reversal), which is exactly the kind
-of judgment call retinotopic mapping and similar landmark-based ROI
-definitions require.
-
-Pycortex instead defines ROIs as closed paths drawn directly on a
-subject's flattened cortical surface, saved as layers in an
-``overlays.svg`` file and edited with Inkscape. Drawing on the flatmap means you're always looking
-at the whole cortex at once with no folds hiding parts of the boundary you
-care about, and a hand-drawn boundary respects anatomical continuity in a
-way an automatic threshold can't. Because the SVG lives on the subject
-(not on a particular functional dataset or transform), one ROI drawing
-applies to any dataset for that subject — see :ref:`Overlays
-<database-overlays>` in :doc:`filestore <database>` for how these ROI SVGs sit alongside
-the rest of a subject's stored data. From the drawn outline, pycortex can
-derive both a volumetric mask (for restricting analyses to voxels inside
-an ROI) and a set of surface vertex indices (for surface-based analyses),
-so the same hand-drawn boundary works for either representation.
+Pycortex defines ROIs as closed paths drawn by hand on a subject's flatmap,
+saved in its ``overlays.svg`` and edited with Inkscape. Drawing on the
+flatmap shows the whole cortex at once, with no folds hiding the boundary,
+and lets you place a boundary by eye on a spatial pattern such as a
+reversal in a retinotopic map. Thresholding a statistical map in the volume
+instead tends to give noisy, discontinuous blobs that ignore the folded
+cortical sheet. Because the drawing belongs to the subject, not to a
+dataset or transform, one ROI applies to every dataset for that subject,
+and pycortex can turn it into either a voxel mask or a set of surface
+vertices (see `Using ROIs`_ below).
 
 .. Hidden until pycortex-roidraw is finalized. Restore in the paragraph above,
    after "edited with Inkscape":

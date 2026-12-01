@@ -125,8 +125,6 @@ Dataset
 -------
 Dataset objects hold a dictionary of named dataviews. Their main function is saving data to a standardized HDF5 file. With ``pack=True``, the subjects' surfaces, transforms, masks and overlays are copied from the :doc:`filestore <database>` into the file too, so it can be opened by someone without that subject in their own filestore.
 
-In addition, Datasets provide data deduplication. This is especially important for the WebGL viewer, in order to reduce the amount of data transfer between server and client. Deduplication is accomplished using a SHA1 hash of the raw numpy data. This is not a foolproof method, but given the constraints of visualizing volumetric data, additional Numpy attributes do not need to be included in the hash.
-
 To save and load data::
 
     import cortex
@@ -135,6 +133,18 @@ To save and load data::
     ds.save("dataset.hdf", pack=True)
 
     ds = cortex.load("dataset.hdf")
+
+File format
+-----------
+
+Reference for working with the files directly; you don't need it to save
+and load datasets.
+
+Datasets deduplicate their data: identical arrays are stored once, keyed by
+a SHA1 hash of the raw numpy data. This mainly reduces how much data the
+WebGL viewer transfers between server and client. It is not a foolproof
+method, but given the constraints of visualizing volumetric data, additional
+Numpy attributes do not need to be included in the hash.
 
 The HDF5 file has the following structure (``/subjects`` only with ``pack=True``)::
 
