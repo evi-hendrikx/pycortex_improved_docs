@@ -1,5 +1,6 @@
-Datasets Examples
-------------------------------
+Dataviews: Volume, Vertex and friends
+-------------------------------------
 
-Examples demonstrating how to create, manipulate, plot datasets.
-
+Wrapping data for plotting: ``Volume`` and ``Vertex``, their 2D and RGB
+versions, transparency with alpha, arithmetic on dataviews, and mapping
+volume data to vertices.

@@ -17,33 +17,6 @@ whether your data is still in voxel space or already has one value per
 vertex; see :ref:`dataviews`. A :class:`Dataset` collects several
 dataviews and saves them to an HDF5 file.
 
-Quickstart
-----------
-Plotting functions also accept a ``(data, subject, xfmname)`` tuple, which they turn into a :class:`Volume`::
-
-    import cortex
-    import numpy as np
-    cortex.webshow((np.random.randn(31, 100, 100), "S1", "fullhead"))
-
-To create a dataset manually::
-
-    ds = cortex.Dataset(name=(np.random.randn(31, 100, 100), "S1", "fullhead"))
-
-To make a dataview and save it::
-
-    dv = cortex.Volume(np.random.randn(31, 100, 100), "S1", "fullhead", cmap="RdBu_r", vmin=-3, vmax=3)
-    ds = cortex.Dataset(name=dv)
-    ds.save("test_data.hdf")
-
-Loading data::
-
-    ds = cortex.load("test_data.hdf")
-
-If you already have a NIfTI file aligned to a transform in the filestore::
-
-    dv = cortex.Volume("path/to/nifti_file.nii.gz", "S1", "fullhead")
-    cortex.quickshow(dv)
-
 .. _dataviews:
 
 Dataviews
@@ -87,6 +60,16 @@ These are the basic dataviews. They have the following call signatures::
     vol = cortex.Volume(nparray, subject, xfmname, mask=None, **kwargs)
     vert = cortex.Vertex(nparray, subject, **kwargs)
 
+Instead of an array, :class:`Volume` also takes the path to a NIfTI file on
+the transform's reference grid::
+
+    vol = cortex.Volume("path/to/nifti_file.nii.gz", "S1", "fullhead")
+
+Plotting functions also accept a ``(data, subject, xfmname)`` tuple, which
+they turn into a :class:`Volume`::
+
+    cortex.webshow((np.random.randn(31, 100, 100), "S1", "fullhead"))
+
 In addition, there are two classmethods that allow you to define standard empty or random dataviews::
 
     empty = cortex.Volume.empty(subject, xfmname, **kwargs)
@@ -97,7 +80,7 @@ The :class:`Volume` and :class:`Vertex` objects support standard numpy operation
 
     vol = cortex.Volume.empty(subject, xfmname) + 1
 
-:class:`Volume` also accepts masked data: a 1D array (or 2D ``(t, v)`` for a time series) holding only the voxels inside a mask. If the mask isn't saved in the filestore, pass it with the ``mask`` keyword argument. See :ref:`masked-data`.
+:class:`Volume` also accepts :ref:`masked data <masked-data>`.
 
 See :ref:`sphx_glr_auto_examples_datasets_plot_volume.py`,
 :ref:`sphx_glr_auto_examples_datasets_plot_vertex.py`, and
@@ -144,11 +127,14 @@ Dataset objects hold a dictionary of named dataviews. Their main function is sav
 
 In addition, Datasets provide data deduplication. This is especially important for the WebGL viewer, in order to reduce the amount of data transfer between server and client. Deduplication is accomplished using a SHA1 hash of the raw numpy data. This is not a foolproof method, but given the constraints of visualizing volumetric data, additional Numpy attributes do not need to be included in the hash.
 
-To save data::
+To save and load data::
 
     import cortex
-    ds = cortex.Dataset(rand=(np.random.randn(31, 100, 100), "S1", "fullhead"))
-    ds.save("/tmp/dataset.hdf", pack=True)
+    vol = cortex.Volume(np.random.randn(31, 100, 100), "S1", "fullhead", cmap="RdBu_r", vmin=-3, vmax=3)
+    ds = cortex.Dataset(rand=vol)   # or Dataset(rand=(data, "S1", "fullhead"))
+    ds.save("dataset.hdf", pack=True)
+
+    ds = cortex.load("dataset.hdf")
 
 The HDF5 file has the following structure (``/subjects`` only with ``pack=True``)::
 

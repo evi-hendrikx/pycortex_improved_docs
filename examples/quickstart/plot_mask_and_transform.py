@@ -25,9 +25,9 @@ import matplotlib.pyplot as plt
 import cortex
 
 # We use the "S1" example subject and its "fullhead" transform, since both
-# ship with pycortex's test filestore -- the same pair used by the other
-# examples in this folder (e.g. plot_mosaic.py), so nothing needs to be
-# downloaded to run this script.
+# ship with pycortex's test filestore -- the same pair used by most other
+# examples in the gallery, so nothing needs to be downloaded to run this
+# script.
 subject = "S1"
 xfmname = "fullhead"
 

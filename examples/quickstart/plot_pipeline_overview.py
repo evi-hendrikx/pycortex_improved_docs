@@ -22,7 +22,7 @@ data to look at.
 
 For a closer look at what a mask actually *is*, and how it turns a 3D
 volume into the flat 1D array ``cortex.Volume`` expects, see
-:ref:`sphx_glr_auto_examples_utils_plot_mask_and_transform.py`.
+:ref:`sphx_glr_auto_examples_quickstart_plot_mask_and_transform.py`.
 """
 
 import numpy as np

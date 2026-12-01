@@ -1,6 +1,8 @@
 Installation
 ============
 
+Pycortex supports Python 3.10 to 3.14.
+
 Necessities
 -------------------
 
@@ -39,13 +41,17 @@ For an explanation of what ``Volume``, ``webshow``, and the ``"fullhead"`` trans
 
 .. _IPython: http://www.ipython.org/
 
+.. _install-config:
+
 Basic configuration
 -------------------
 On first import, pycortex creates a configuration file in your user directory, which allows you to specify additional options, including the location of the :doc:`filestore <database>` that holds your subjects. In Linux, this user configuration file is located in :file:`~/.config/pycortex/options.cfg`.
-You can check the location of the config file by running::
+You can check the location of the config file, and of the filestore it
+points to, by running::
 
     import cortex
     cortex.options.usercfg
+    cortex.database.default_filestore
 
 If you want to move the filestore, you need to update the config file::
 
@@ -54,23 +60,55 @@ If you want to move the filestore, you need to update the config file::
 
 Optional dependencies
 ---------------------
-For some functionality, you will also need to install Inkscape_, using whatever method is appropriate for your system.
+Pycortex itself is pure Python, but some features call external tools. You
+only need the ones for the features you use:
 
-On Mac OS X you will also need to enable access to Inkscape on the command line, see these instructions_.
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
 
-.. _Inkscape: https://inkscape.org/en/
-.. _instructions: http://wiki.inkscape.org/wiki/index.php/Mac_OS_X#Inkscape_command_line
+   * - Tool
+     - Needed for
+   * - Inkscape_
+     - ROI, sulcus and cutout layers on static flatmaps (:doc:`quickflat`),
+       and drawing ROIs (:doc:`rois`)
+   * - FreeSurfer_
+     - Segmentation (:doc:`segmentation_guide`), importing FreeSurfer
+       subjects (``cortex.freesurfer.import_subj``), automatic and manual
+       alignment (:doc:`align`), flattening hand-cut surfaces with
+       ``mris_flatten`` (:doc:`flattening`), and mapping data to fsaverage
+   * - FSL_
+     - FSL-based alignment (``cortex.align.automatic_fsl``, ``autotweak``),
+       MNI transforms (``cortex.mni``), and the ``brainmask`` and
+       ``whitematter`` anatomicals
+   * - Blender_
+     - Cutting surfaces by hand (:doc:`flattening`)
+   * - autoflatten, via ``pip install "pycortex[autoflatten]"``
+     - Automatic flattening when importing a subject (:doc:`flattening`)
+   * - Playwright, via ``pip install "pycortex[headless]"``
+     - Rendering viewer images without opening a browser
+       (``headless=True``; see :doc:`webgl`)
+   * - SLIM, meshlab
+     - A fast alternative flattening method (SLIM), and viewing
+       intermediate meshes (meshlab)
 
+If pycortex can't find an installed tool, see :ref:`install-troubleshooting`.
+
+.. _Inkscape: https://inkscape.org/
+.. _FreeSurfer: https://surfer.nmr.mgh.harvard.edu/
+.. _FSL: https://fsl.fmrib.ox.ac.uk/fsl/
+.. _Blender: https://www.blender.org/
+
+
+.. _install-troubleshooting:
 
 Troubleshooting
 ----------------
 
-pycortex itself is pure Python, but several features shell out to
-external neuroimaging tools it doesn't bundle — FreeSurfer, FSL, Blender,
-Inkscape. Most install problems people actually hit are one of these:
+Most install problems people actually hit are one of these:
 
 * ``pip install`` or ``import cortex`` failing — check your Python
-  version. pycortex supports Python 3.10 to 3.14. On 3.9 and older,
+  version (3.10 to 3.14 is supported). On 3.9 and older,
   ``import cortex.webgl`` fails. On 3.15, ``pip install`` currently fails
   because ``h5py`` and ``numexpr`` have no 3.15 wheels yet, so pip tries
   to compile them from source (``h5py`` needs the HDF5 C library).
@@ -101,6 +139,4 @@ Inkscape. Most install problems people actually hit are one of these:
   ``blender = /Applications/Blender/blender.app/Contents/MacOS/blender``.
 * Data/subject not showing up in ``cortex.db`` — usually means it's in a
   different filestore than the one pycortex is currently pointed at;
-  double check the location printed by
-  ``cortex.database.default_filestore`` above against where you expect
-  your data to be.
+  check and change its location as in :ref:`install-config`.

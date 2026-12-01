@@ -1,4 +1,5 @@
-Examples with fsaverage
+Data on fsaverage
 ------------------------------
 
-Examples showing how to use PyCortex to visualize data on fsaverage.
+Plotting data that is on FreeSurfer's fsaverage template, including
+upsampling from the lower-resolution fsaverage5/6 meshes.

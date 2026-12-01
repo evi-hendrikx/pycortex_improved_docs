@@ -215,8 +215,6 @@ subject and write each surface into it as GIFTI::
 
 * Coordinates must be scanner (world) coordinates in millimetres, matching
   the anatomical volume, not a tool's internal space.
-* If no ``fiducial`` surface is stored, pycortex uses the average of ``wm``
-  and ``pia``.
 * Flatmaps need a ``flat`` surface; see :doc:`flattening`.
 * Copy the anatomical to ``anatomicals/raw.nii.gz``.
 
@@ -269,8 +267,7 @@ Any 4x4 affine can be saved with ``cortex.db.save_xfm``::
     cortex.db.save_xfm(subject, xfmname, xfm, xfmtype='magnet', reference='path_to_functional.nii')
 
 ``xfmtype`` says whether ``xfm`` is in ``'magnet'`` or ``'coord'`` space
-(see :doc:`transforms`); the other representation is derived from the
-reference image's affine. ``reference`` is required when creating a new
+(see :doc:`transforms`). ``reference`` is required when creating a new
 transform.
 
 pycortex converts two formats for you:

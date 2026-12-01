@@ -1,5 +1,6 @@
-Surface Analysis Examples
+Surface analyses
 ------------------------------
 
-Examples demonstrating operations and analyses done on brain surfaces.
-
+Computations on the cortical mesh: geodesic distances and paths,
+interpolating data, subsurfaces, flatmap distortion, Tissot's indicatrix and
+the bumpy flatmap relief.

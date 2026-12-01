@@ -114,10 +114,7 @@ white-matter (``smoothwm``, outlined in yellow) and pial (outlined in
 blue) surface contours, so you can see the current segmentation and both
 surfaces together and edit whichever volume needs correcting. At this
 stage you're mainly looking for leftover skull or eye tissue and deleting
-it. See FreeView's own documentation for its voxel-editing tools — they
-differ from the older tkmedit interface these docs used to describe, and
-we don't want to describe FreeView mechanics here without having verified
-them directly.
+it. See FreeView's own documentation for its voxel-editing tools.
 
 When you're done and have saved your edits in FreeView, tell FreeSurfer to
 regenerate the surfaces from your edited mask — ``edit_segmentation``
@@ -151,14 +148,9 @@ mistakes. This is the most time-consuming part of the brain segmentation.
 
 First fix big mistakes in the white matter surface. These include large swaths of gray matter
 being identified as white matter when it shouldn't, and when big portions of white matter are
-not labeled as white matter when they should be. The command to make these edits is the same as above::
-
-    import cortex
-    cortex.segment.edit_segmentation('Subject')
-
-then, once you're satisfied with your edits to ``wm.mgz`` in FreeView::
-
-    cortex.segment.run_freesurfer_recon('Subject', 'wm')
+not labeled as white matter when they should be. Edit ``wm.mgz`` with
+``edit_segmentation`` and regenerate the surfaces with
+``run_freesurfer_recon('Subject', 'wm')``, as above.
 
 We'll look through the results of autorecon2, examining the white matter and pial surfaces as
 loaded by FreeView. This can be a lengthy process; because it's an entirely nonverbal task, I recommend listening to podcasts as you go.
@@ -169,3 +161,43 @@ as well as add voxels to regions that appear to have white matter but aren't inc
 outline.
 
 Autorecon on the white matter surface (``run_freesurfer_recon(subject, 'wm')``) should take about 2-4 hours. These manual edits are an iterative process; when it's done, go back and look over the 3D surface, and make any changes that seem necessary. New spikes can appear in unexpected places, so three or four iterations may be needed, probably more if you are just starting to learn how to do it.
+
+
+Editing the pial surface
+************************
+
+Once the white matter surface looks right, check the pial surface. Where it
+takes in tissue that isn't cortex (dura, skull, blood vessels), open the
+subject again with ``edit_segmentation``, delete those voxels from
+``brainmask.mgz``, save, and regenerate the pial surface::
+
+    cortex.segment.run_freesurfer_recon('Subject', 'pia')
+
+This runs ``recon-all -autorecon-pial``. As with the white matter, check the
+result and repeat if needed.
+
+
+Autorecon3: finishing the reconstruction
+****************************************
+
+When both surfaces look right, run the last stage of FreeSurfer's
+reconstruction (spherical registration, cortical parcellation and
+statistics)::
+
+    cortex.segment.run_freesurfer_recon('Subject', '3')
+
+or ``recon-all -autorecon3 -s Subject`` from the shell.
+
+
+Importing into pycortex
+#######################
+
+The FreeSurfer subject is now ready. Import it into the pycortex
+:doc:`filestore <database>`::
+
+    import cortex
+    cortex.freesurfer.import_subj('Subject')
+
+This copies the surfaces and anatomicals and, by default, flattens the
+surfaces automatically; see :ref:`database-freesurfer-import` and
+:doc:`flattening`. The next step of :doc:`subject_setup` is :doc:`align`.

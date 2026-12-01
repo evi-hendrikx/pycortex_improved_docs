@@ -9,7 +9,7 @@ transform's directory as ``mask_{type}.nii.gz``.
 
 For a worked example of what a mask looks like against its reference image,
 and how it turns a 1D array of per-voxel values into a :class:`cortex.Volume`,
-see :ref:`sphx_glr_auto_examples_utils_plot_mask_and_transform.py`.
+see :ref:`sphx_glr_auto_examples_quickstart_plot_mask_and_transform.py`.
 
 
 .. _mask-types:

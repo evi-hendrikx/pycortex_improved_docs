@@ -34,8 +34,7 @@ This creates the transform in the filestore, as ``S1/transforms/example-transfor
 
 As of pycortex 1.2.8, this uses FreeSurfer's ``mri_coreg`` (for an initial
 coarse alignment) followed by ``bbregister`` (boundary-based registration)
-by default — you'll see a ``UserWarning`` reminding you of this every time
-you call it. If you specifically want the older FSL-based BBR alignment
+by default. If you specifically want the older FSL-based BBR alignment
 instead, call ``cortex.align.automatic_fsl`` with the same arguments.
 
 ``cortex.align.automatic`` accepts a few more arguments worth knowing about:
@@ -70,7 +69,7 @@ Automatically tweaking alignments
 ---------------------------------
 In theory, a pre-existing alignment can be tweaked automatically.
 Like ``cortex.align.automatic_fsl``, this is done via FSL BBR.
-In practice, the search range is too big to be reliably useful, and tweaking should usually be done using manual alignment instead — the function's own docstring calls it "probably not very useful."
+In practice, the search range is too big to be reliably useful, and tweaking should usually be done using manual alignment instead.
 ::
 
     cortex.align.autotweak('S1', 'example-transform')
@@ -95,10 +94,7 @@ your environment (pycortex shells out to ``freeview`` directly, using
 ``$SUBJECTS_DIR`` to find the subject's ``orig.mgz`` and surface files).
 
 By default, the white-matter surface is outlined in yellow and the pial
-surface in blue (``wm_color`` / ``pial_color`` arguments — check the
-colors actually shown in your FreeView window rather than assuming, since
-this function's own docstring lists different defaults than its code
-currently uses). ``wm_surface`` selects which FreeSurfer white-matter
+surface in blue (``wm_color`` / ``pial_color`` arguments). ``wm_surface`` selects which FreeSurfer white-matter
 surface file to use for the outline (``'white'`` by default, or
 ``'smoothwm'``).
 
@@ -148,7 +144,7 @@ Tips for aligning the brain
   starkly different from their neighbours → revisit the alignment (see
   :ref:`manual alignment <manual-alignment>` above).
 
-  See :ref:`sphx_glr_auto_examples_utils_plot_check_alignment.py` for a
+  See :ref:`sphx_glr_auto_examples_quickstart_plot_check_alignment.py` for a
   runnable version of this check (against the bundled ``S1`` subject's
   already-good ``fullhead`` transform, so you can see what "smooth
   gradient" actually looks like before judging one of your own).

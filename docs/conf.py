@@ -14,6 +14,7 @@
 import os
 import sys
 from datetime import datetime
+from sphinx_gallery.sorting import ExplicitOrder
 
 # If extensions (or modules to document with autodoc) are in another directory,
 # add these directories to sys.path here. If the directory is relative to the
@@ -47,7 +48,20 @@ sphinx_gallery_conf = {
     # path where to save gallery generated examples
     'gallery_dirs'  : 'auto_examples',
     # which files to execute? only those starting with "plot_"
-    'filename_pattern' : '/plot_'}
+    'filename_pattern' : '/plot_',
+    # gallery sections in reading order: getting started first
+    'subsection_order' : ExplicitOrder([
+        '../examples/quickstart',
+        '../examples/datasets',
+        '../examples/quickflat',
+        '../examples/webgl',
+        '../examples/timeseries',
+        '../examples/surface_analyses',
+        '../examples/utils',
+        '../examples/import_surface',
+        '../examples/fsaverage',
+        '../examples/hcp',
+    ])}
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']

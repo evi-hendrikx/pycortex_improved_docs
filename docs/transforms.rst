@@ -49,7 +49,7 @@ Each transform lives in its own directory in the :doc:`filestore <database>`,
   transform. ``save_xfm`` refuses to change a transform that already has
   masks, since they were computed from the old alignment.
 
-For a runnable example that loads a transform's ``magnet`` affine and reference image, then uses the derived ``coord``-space mask to build a :class:`cortex.Volume`, see :ref:`sphx_glr_auto_examples_utils_plot_mask_and_transform.py`.
+For a runnable example that loads a transform's ``magnet`` affine and reference image, then uses the derived ``coord``-space mask to build a :class:`cortex.Volume`, see :ref:`sphx_glr_auto_examples_quickstart_plot_mask_and_transform.py`.
 
 
 Accessing transforms
