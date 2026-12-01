@@ -39,7 +39,7 @@ xfmname = "fullhead"
 # both computed from. ``xfmtype`` picks which representation you get back:
 #
 # - ``"magnet"`` is the affine in the scanner's physical coordinates, exactly
-#   as it would appear in the reference volume's Nifti header
+#   as it would appear in the reference image's NIfTI header
 #   (``nibabel``'s ``.affine``). This is the space alignment tools work in,
 #   because it's anchored to physical space rather than to any one file's
 #   voxel indexing.

@@ -35,6 +35,6 @@ mni_data = mni.transform_to_mni(data, s1_to_mni)
 mni_data_vol = mni_data.get_fdata() # the actual array, shape=(182,218,182)
 
 # That was the manual method. pycortex can also cache these transforms for you
-# if you get them using the pycortex database
+# if you get them using the pycortex filestore
 s1_to_mni_db = cortex.db.get_mnixfm('S1', 'fullhead')
 # this is the same as s1_to_mni, but will return instantly on subsequent calls
