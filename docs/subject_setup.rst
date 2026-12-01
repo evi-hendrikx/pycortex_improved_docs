@@ -12,12 +12,9 @@ This is done per-subject, not with a generic template (e.g. ``fsaverage``),
 because individual cortical folding patterns vary substantially between
 people; averaging surfaces across subjects would blur exactly the
 fine-grained spatial detail pixel-wise sampling (:doc:`overview`) is
-designed to preserve. The undistorted mesh reconstructed at this boundary
-is called the :term:`fiducial surface`, and every other surface pycortex
-uses (:term:`inflated <inflated surface>`, :term:`flat <flat surface /
-flatmap>`) is a deformation of it that must keep the same vertex count and
-correspondence, since that's what lets data plotted on one surface line up
-with the same data on another.
+designed to preserve. The inflated and flat surfaces are deformations of
+this :term:`fiducial surface` that keep its vertices (see
+:ref:`database-surfaces`).
 
 If you already have surfaces from FreeSurfer, fMRIPrep, HCP or another
 tool, start at :doc:`importing_other_software`. Building a subject from

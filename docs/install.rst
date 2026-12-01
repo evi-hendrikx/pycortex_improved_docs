@@ -49,14 +49,9 @@ For an explanation of what ``Volume``, ``webshow``, and the ``"fullhead"`` trans
 
 Basic Configuration
 -------------------
-Pycortex will automatically create a database filestore when it is first installed. By default it is :file:`share/pycortex/db` under the install prefix (see :doc:`database`). On first import, it will also create a configuration file in your user directory which allows you to specify additional options, including alternate filestore locations. In Linux, this user configuration file is located in :file:`~/.config/pycortex/options.cfg`.
+On first import, pycortex creates a configuration file in your user directory, which allows you to specify additional options, including the location of the :doc:`filestore <database>` that holds your subjects. In Linux, this user configuration file is located in :file:`~/.config/pycortex/options.cfg`.
 
-You can check the location of the filestore after installing by running::
-
-    import cortex
-    cortex.database.default_filestore
-
-And you can check the location of the config file by running::
+You can check the location of the config file by running::
 
     import cortex
     cortex.options.usercfg

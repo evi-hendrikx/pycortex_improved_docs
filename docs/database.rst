@@ -190,7 +190,8 @@ surfaces for the WebGL viewer, and more. They are safe to delete. Most
 functions take ``recache=True`` to rebuild what they use, and
 ``cortex.db.clear_cache(subject)`` deletes them all. The ``cache`` option
 in ``options.cfg`` moves caches out of the filestore, e.g. to fast local
-storage.
+storage. The flatmap and mapper caches have their own rules for when they
+are rebuilt; see the caching notes in :doc:`quickflat` and :doc:`mapping`.
 
 
 .. _database-surfaces:
@@ -256,15 +257,10 @@ a new flatmap is imported, and regenerated when next needed.
 Views
 -----
 
-``views/`` holds saved WebGL camera views, one JSON file per name. Save the
-current view of an open viewer, and apply a saved one, with::
-
-    viewer = cortex.webgl.show(volume)
-    viewer.save_view(subject, name)
-    viewer.get_view(subject, name)
-
-See :doc:`features/camera_views_animations` for the default views, views
-saved in the browser, and animations.
+``views/`` holds saved WebGL camera views, one JSON file per name. See
+:doc:`webgl` for saving and restoring them, and
+:doc:`features/camera_views_animations` for the default views and
+animations.
 
 
 .. _database-overlays:
@@ -272,12 +268,10 @@ saved in the browser, and animations.
 ``overlays.svg``
 ----------------
 
-``overlays.svg`` holds the subject's ROIs and sulci, as layers of an SVG
-drawn on the flatmap. Surface ROIs don't depend on a transform, so there is
-one file per subject. It is created the first time it's needed and edited
-in Inkscape; see :doc:`rois`. Importing a new flatmap deletes it (see
-:doc:`flattening`). Older subjects may have a ``rois.svg`` instead, which
-is converted to ``overlays.svg`` on first use.
+``overlays.svg`` holds the subject's ROIs and sulci, drawn on the flatmap;
+see :doc:`rois` for its layers and how to edit it. Older subjects may have
+a ``rois.svg`` instead, which is converted to ``overlays.svg`` on first
+use.
 
 
 .. _ipython: http://ipython.org/
