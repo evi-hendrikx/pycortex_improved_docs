@@ -101,9 +101,8 @@ ROI for a transform::
     masks = cortex.get_roi_masks("S1", "fullhead", roi_list=["FFA"])
 
 ``gm_sampler`` sets which voxels count as gray matter: ``'cortical'``
-(default, voxel centers inside the cortical ribbon), ``'thin'`` or
-``'thick'`` (the :doc:`masks <masks>` of those names), or a number, the
-distance from the fiducial surface (1-3 is reasonable). ``'cortical-liberal'`` and
+(default), ``'thin'`` or ``'thick'`` (see :ref:`mask-types`), or a number,
+the distance from the fiducial surface (1-3 is reasonable). ``'cortical-liberal'`` and
 ``'cortical-conservative'`` are mapper-based and give the fraction of each
 voxel inside the ROI (0-1) unless you pass a ``threshold``.
 ``return_dict=False`` returns a single volume with one integer index per

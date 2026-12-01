@@ -12,6 +12,8 @@ and how it turns a 1D array of per-voxel values into a :class:`cortex.Volume`,
 see :ref:`sphx_glr_auto_examples_utils_plot_mask_and_transform.py`.
 
 
+.. _mask-types:
+
 Mask types
 ----------
 

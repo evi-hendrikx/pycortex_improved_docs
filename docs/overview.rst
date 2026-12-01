@@ -67,27 +67,19 @@ pycortex does)**
 .. code-block:: text
 
     functional data (a voxel array, optionally masked)
-            │  Wrap it in a dataview with the subject and
+            │  wrap it in a dataview with the subject and
             │  transform name (vertex data: subject only)
             ▼
-    cortex.Volume  or  cortex.Vertex  (dataviews)
-            │  (VolumeRGB / Volume2D and their Vertex counterparts, for
-            │  precomputed colors or two or three jointly-colormapped quantities)
+    cortex.Volume  or  cortex.Vertex
             │
-            ├──► cortex.quickshow  (= quickflat.make_figure; also make_png / make_svg)
-            │        -> static flatmap image, with optional layers:
-            │           ROI outlines & labels, sulci, curvature shading,
-            │           dropout hatching, colorbar, cutouts — see
-            │           :doc:`rois` and :doc:`colormaps`
+            ├──► cortex.quickshow  ->  static flatmap
             │
-            └──► cortex.webshow  (= webgl.show; also webgl.make_static)
-                     -> interactive WebGL viewer in a browser: drag between
-                        folded/inflated/flattened, switch datasets and
-                        colormaps live, save/restore viewpoints, play
-                        back time-series data — see :doc:`webgl`
+            └──► cortex.webshow    ->  interactive WebGL viewer
 
-For the steps with code, see :doc:`plotting`. For a single script that
-runs this whole diagram using only the bundled ``S1`` subject, see
+For the steps with code, and the optional extras (colormaps, ROI and
+other layers, several maps at once), see :doc:`plotting`. For a single
+script that runs this whole diagram using only the bundled ``S1``
+subject, see
 :ref:`sphx_glr_auto_examples_quickstart_plot_pipeline_overview.py`.
 
 **Phase 3: have fun exploring!**

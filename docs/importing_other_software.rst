@@ -263,8 +263,17 @@ BrainVoyager
 Transforms from other software
 ------------------------------
 
-Any 4x4 affine can be saved with ``cortex.db.save_xfm`` (see
-:ref:`adding-transforms`). pycortex converts two formats for you:
+Any 4x4 affine can be saved with ``cortex.db.save_xfm``::
+
+    import cortex
+    cortex.db.save_xfm(subject, xfmname, xfm, xfmtype='magnet', reference='path_to_functional.nii')
+
+``xfmtype`` says whether ``xfm`` is in ``'magnet'`` or ``'coord'`` space
+(see :doc:`transforms`); the other representation is derived from the
+reference image's affine. ``reference`` is required when creating a new
+transform.
+
+pycortex converts two formats for you:
 
 * FSL FLIRT: :meth:`cortex.xfm.Transform.from_fsl`
 * FreeSurfer ``register.dat`` / ``bbregister``:

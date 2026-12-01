@@ -69,15 +69,7 @@ attributes and tab completion.
 
 Adding new transforms
 ~~~~~~~~~~~~~~~~~~~~~
-The functions in :doc:`align` compute a transform and save it for you. If
-you already have a 4x4 affine from elsewhere, save it with::
-
-    import cortex
-    cortex.db.save_xfm(subject, xfmname, xfm, xfmtype='magnet', reference='path_to_functional.nii')
-
-``xfmtype`` says whether ``xfm`` is in ``'magnet'`` or ``'coord'`` space;
-the other representation is derived from the reference image's affine.
-``reference`` is required when creating a new transform. To convert a
-matrix from FSL, FreeSurfer or other software, see
-:ref:`import-transforms`.
+The functions in :doc:`align` compute a transform and save it for you. To
+save one from elsewhere (any 4x4 affine, an FSL or FreeSurfer matrix, or
+functional data already in anatomical space), see :ref:`import-transforms`.
 

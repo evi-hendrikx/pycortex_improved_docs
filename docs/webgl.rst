@@ -88,13 +88,28 @@ with ``headless=True`` (needs Playwright); see
 Using the viewer
 ----------------
 
-The viewer is driven with the keyboard, the mouse and the control panel.
+Drag to rotate the brain (or to pan, once it is flat), shift-drag to pan,
+and scroll or pinch to zoom. Press **h** for the keyboard shortcuts, and
+use the **Open Controls** button in the upper right corner for display
+options. The full lists are in :ref:`webgl-reference` below.
+
+For how the viewer renders data with :term:`pixel-wise sampling`, and the
+design behind it, see the :ref:`pycortex paper <citation>`.
+
+
+.. _webgl-reference:
+
+Reference: viewer controls
+--------------------------
+
+Lookup tables for the keyboard, mouse and control panel. You don't need
+them to get started.
 
 
 Keyboard shortcuts
 ^^^^^^^^^^^^^^^^^^
 
-There are many keyboard shortcuts that allow for more fluid interaction with the WebGL viewer. A complete list of keyboard shortcuts can also be displayed in the viewer by pressing the **h** key.
+The same list is shown in the viewer when you press **h**.
 
 =============   ====================================
 Key             Action
@@ -147,7 +162,7 @@ brain rather than the surrounding web page.
 View controls
 ^^^^^^^^^^^^^
 
-The **Open Controls** button in the upper right corner opens a control panel for many different display options.
+The control panel opened by **Open Controls** (upper right corner).
 
 Camera controls
 ***************
@@ -209,7 +224,3 @@ name 	description
 visible toggle roi outlines
 labels  toggle roi labels
 ======= ===================
-
-
-For how the viewer renders data with :term:`pixel-wise sampling`, and the
-design behind it, see the :ref:`pycortex paper <citation>`.
