@@ -111,14 +111,8 @@ the pycortex filestore.
 
 Labels and annotations are not imported; see ``cortex.freesurfer.get_label``.
 
-
-Flattening the surfaces
-~~~~~~~~~~~~~~~~~~~~~~~
-
-By default, ``import_subj`` ends by cutting and flattening the surfaces with
-autoflatten, which takes 15-30 minutes; pass ``autoflatten=False`` to skip
-it. See :doc:`flattening` for autoflatten, cutting by hand, and importing
-the resulting flatmaps.
+With ``autoflatten=True`` (the default), ``import_subj`` also cuts and
+flattens the surfaces; see :doc:`flattening`.
 
 .. _FreeSurfer: http://surfer.nmr.mgh.harvard.edu/
 
@@ -275,6 +269,11 @@ Any 4x4 affine can be saved with ``cortex.db.save_xfm`` (see
 * FSL FLIRT: :meth:`cortex.xfm.Transform.from_fsl`
 * FreeSurfer ``register.dat`` / ``bbregister``:
   :meth:`cortex.xfm.Transform.from_freesurfer`
+
+Both return a ``coord`` transform::
+
+    xfm = cortex.xfm.Transform.from_fsl('func2anat.mat', 'func.nii.gz', 'anat.nii.gz')
+    xfm.save(subject, xfmname, 'coord')
 
 ``cortex.mni`` computes and applies transforms to MNI space with FSL
 (``compute_mni_transform``, ``transform_to_mni``).

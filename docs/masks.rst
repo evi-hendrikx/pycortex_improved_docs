@@ -51,9 +51,7 @@ Getting a mask
 
 The first time a mask type is requested, ``get_mask`` generates it with
 :func:`cortex.utils.get_cortical_mask` and saves it in the transform's
-directory; later calls read the saved file. Because a mask is computed from
-the alignment, ``cortex.db.save_xfm`` refuses to change a transform that
-already has masks.
+directory; later calls read the saved file.
 
 
 .. _masked-data:

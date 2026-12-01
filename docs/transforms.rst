@@ -22,8 +22,9 @@ different questions:
   voxel *indices* of the reference EPI file, so pycortex can look up "which
   voxel does this surface point fall into" without going through a
   physical-coordinate round trip for every lookup. This is the
-  representation used for :doc:`mask <masks>` generation and
-  other operations that need fast index lookups.
+  representation used for :doc:`mask <masks>` generation,
+  :doc:`mappers <mapping>`, and other operations that need fast index
+  lookups.
 
 Both are stored together in the transform's ``matrices.xfm`` precisely so that neither
 has to be recomputed from the other at lookup time: ``cortex.db.save_xfm``
@@ -56,7 +57,8 @@ Accessing transforms
 ::
 
     import cortex
-    xfm = cortex.db.get_xfm('S1', 'fullhead', xfmtype='coord')
+    xfm = cortex.db.get_xfm('S1', 'fullhead')                    # coord (default)
+    xfm = cortex.db.get_xfm('S1', 'fullhead', xfmtype='magnet')
 
 This returns a :class:`cortex.xfm.Transform`; its ``.xfm`` attribute holds
 the 4x4 matrix. See :ref:`database-access` for browsing transforms through
@@ -75,13 +77,7 @@ you already have a 4x4 affine from elsewhere, save it with::
 
 ``xfmtype`` says whether ``xfm`` is in ``'magnet'`` or ``'coord'`` space;
 the other representation is derived from the reference image's affine.
-``reference`` is required when creating a new transform.
-
-FSL FLIRT and FreeSurfer registration matrices can be converted with
-:meth:`cortex.xfm.Transform.from_fsl` and
-:meth:`cortex.xfm.Transform.from_freesurfer`. Both return a ``coord``
-transform::
-
-    xfm = cortex.xfm.Transform.from_fsl('func2anat.mat', 'func.nii.gz', 'anat.nii.gz')
-    xfm.save(subject, xfmname, 'coord')
+``reference`` is required when creating a new transform. To convert a
+matrix from FSL, FreeSurfer or other software, see
+:ref:`import-transforms`.
 
