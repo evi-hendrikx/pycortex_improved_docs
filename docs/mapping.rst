@@ -1,5 +1,5 @@
-Mapping volumes to the surface
-==============================
+Mappers
+=======
 
 You don't need to map anything to *show* volume data: the
 :doc:`static flatmaps <quickflat>` and the :doc:`WebGL viewer
