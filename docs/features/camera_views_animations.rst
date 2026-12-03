@@ -1,14 +1,26 @@
 Camera views and animations
 ===========================
 
-The WebGL viewer's camera views and animation panel. Views are stored in the
-subject's ``views`` directory; see :doc:`/database`.
+In the :doc:`/webgl`, the **camera > views** menu jumps to standard or saved
+camera angles, and the **create animation** panel turns a series of poses
+into a movie. Views are stored in the subject's ``views`` directory; see
+:doc:`/database`.
+
+.. TODO image: the camera > views menu and the animation panel, or a short
+   GIF of a rendered animation. Save it in docs/features/ and uncomment:
+
+   .. image:: camera_views_animations.gif
+      :width: 80%
+      :align: center
+      :alt: The viewer's animation panel, with keyframes marked on the frame
+            slider, and the brain moving between two saved views.
 
 
 Default views
 ~~~~~~~~~~~~~
 
-Every subject is offered a standard set of views whether or not anything has been saved for it, so a freshly imported subject already has the usual orientations one click away under **camera > views**:
+Every subject has these views under **camera > views**, even before you
+save any:
 
 =========================  ====================================================
 View                       Shows
@@ -24,87 +36,184 @@ View                       Shows
                            views at full inflation rather than half.
 =========================  ====================================================
 
-They are built from the same tables ``cortex.export.save_views`` uses for :func:`save_3d_views`, and can be inspected from python::
+Each view frames the brain the same way every time, so rendering it again
+gives the same image. The ``flat`` view frames the flatmap the way
+``cortex.quickflat.make_png`` does.
 
-    from cortex.export.save_views import default_subject_views
-    default_subject_views()["dorsal"]
-
-Each view but ``flat`` also fixes the camera's aim and distance, so clicking it returns exactly the same scene every time, ready to render the same images again. The camera aims at the middle of the surface the view shows, from the distance at which that brain fills 85% of a 4:3 frame (``FRAMING_FILL`` and ``FRAMING_ASPECT`` in ``cortex.export.save_views``); in a wider window there is simply more room either side. Brains differ in size, and an inflated surface in shape, so this is fitted to each subject's own surfaces — as the viewer lays them out — the first time a viewer opens that subject, and cached as ``default_view_framing.json`` in its cache directory; the cache is refitted when a surface file changes. Pass the subject to see the framed views::
-
-    default_subject_views(subject="S1")["dorsal"]
-
-**A view saved in the filestore under one of these names replaces the default.** So if a subject's anatomy wants a different angle, or you prefer a different framing, save your own view under that name and it is used instead — for that subject only, leaving every other default in place::
+To change a default for one subject, save your own view under the same
+name; it replaces the default for that subject only::
 
     viewer.save_view(subject, "dorsal", is_overwrite=True)
 
-The ``flat`` view uses the viewer's standard flatmap preset. It names no camera angle, because a flattened surface ignores one: the controls hold the camera square-on to the flatmap and discard whatever azimuth and altitude they are given (unless the surface's ``allow_tilt`` is on). Leaving them out is what keeps an animation from spinning the brain as it flattens, and from overwriting the folded angle it returns to when it unfolds again. A flat view or keyframe captured in the viewer leaves them out for the same reason.
 
-It carries no zoom of its own either. Clicking it in the browser frames the flatmap the way ``quickflat`` frames the image it writes — the camera looks at the middle of the flatmap from the distance at which the field of view spans it — so that rendered at the pixel size quickflat uses, the frame is the png ``cortex.quickflat.make_png`` writes, same position and same scale. (The perspective camera is no obstacle: a plane square-on to it projects as a uniform scaling, which is all quickflat's mapping of the flat surface onto the bounds of the image amounts to.)
+Saving views
+~~~~~~~~~~~~
 
-That framing is applied on request, never behind your back. Setting the flat view from python with ``_set_view`` leaves the camera where it is, so :func:`cortex.export.save_3d_views` and anything else driving the viewer render exactly as they always did; ask for it with ``handle.fit_flat_view()``, and ``getImage`` then re-frames it for the image it is about to write, whatever the shape of the window. In the animation panel, tick **match quickflat size** in the render form: the size fields are filled with the subject's quickflat size and flat keyframes are framed for it, including any already laid down. Type another size over it and flat keyframes are framed for that one instead.
+Every view stored for the subject(s) a viewer displays appears as a button
+under **camera > views**, also in static viewers made with
+``cortex.webgl.make_static``.
 
-A view saved in the filestore under the name ``flat`` replaces all of this, framing included, since a saved view records the camera distance it was saved with.
+The **save view** button in the same menu captures the current view under
+a name you choose. It stays in the browser until you write it to the
+filestore from Python::
 
-The camera keeps two targets — the point it orbits and looks at — one for the folded brain and one for the flatmap, and moves between them as the surface unfolds. Views store them separately, as ``camera.target`` (folded) and ``camera.flat_target``, so an animation from a folded pose into the flat view leaves the folded target where it was, and unfolding again returns the brain exactly to its starting place. The flat target starts at the middle of the flatmap, so flattening lands centred without the flat view naming one. A flat view saved before ``camera.flat_target`` existed stores its flat target as ``camera.target``, and is still read that way: a flat view that carries ``camera.target`` but no ``camera.flat_target`` sets the flat target.
+    new_views = viewer.retrieve_new_views()   # {name: view parameters}
+    viewer.save_new_views()                   # write them to the views directory
 
-Saved views in the browser
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+``save_new_views`` takes ``subject`` (default: the first subject displayed),
+``names`` to save only some views, and ``is_overwrite=True`` to replace
+views of the same name.
 
-Every view stored for the subject(s) a viewer displays is loaded when the viewer starts, and appears as a button under **camera > views** in the browser controls. Clicking one applies it. This works in static viewers made with ``cortex.webgl.make_static`` as well.
-
-The **save view** button in the same menu captures the current view under a name you choose. These stay in the browser rather than being written to the filestore, so that you can experiment freely; retrieve them from python with::
-
-    new_views = viewer.retrieve_new_views()
-
-which returns a dict mapping each name to a dict of view parameters, in the same format as ``viewer._capture_view()``. To keep them, write them into the subject's ``views`` directory::
-
-    viewer.save_new_views()
-
-This returns a dict mapping each name to the file it was written to. Pass ``subject`` to store them under a subject other than the first one displayed, ``names`` to save only some of them, and ``is_overwrite=True`` to replace views already stored under the same name. A view that has been stored is no longer "new": it moves into the **camera > views** menu of the running viewer and stops being returned by ``retrieve_new_views``, so calling ``save_new_views`` twice will not rewrite the same files.
 
 Animations
 ~~~~~~~~~~
 
-The **create animation** button opens a panel for building an animation out of keyframes. Set the current frame with the slider (frames that already hold a keyframe are marked with a yellow dot), pose the brain, and press **add keyframe**; the values in between are interpolated. **play animation** previews the result at the chosen frame rate, and **render animation** writes one PNG per frame.
+The **create animation** button opens the animation panel:
+
+1. Set the current frame with the slider (frames that already hold a
+   keyframe are marked with a yellow dot).
+2. Pose the brain and press **add keyframe**. Repeat for the next pose; the
+   frames in between are interpolated.
+3. **play animation** previews the result at the chosen frame rate.
+4. **render animation** builds the movie in the browser and downloads it,
+   like **Save image**, to the computer running the browser. This also
+   works in static viewers.
 
 Smoothing
 ^^^^^^^^^
 
-The **smoothing** dropdown sets how the curve through the keyframes is shaped. Each keyframe carries its own setting, which describes both how the animation arrives at it and how it leaves, so the motion between two keyframes depends on the pair at either end. The dropdown always shows the setting of the keyframe under the playhead; when there is no keyframe there it shows the one new keyframes will be given.
-
-Eight options are available:
+The **smoothing** dropdown sets how the motion runs through each keyframe.
+Each keyframe has its own setting, covering both how the animation arrives
+at it and how it leaves; the dropdown shows the setting of the keyframe
+under the playhead.
 
 =========================  ====================================================
 Option                     Behaviour
 =========================  ====================================================
-bezier (smooth)            Default. A cubic Bezier with automatically placed
-                           control points. Velocity carries smoothly through
-                           the keyframe and the brain never swings past the
-                           pose you set.
-cubic hermite (smooth)     As above, using the tangents directly rather than
-                           control points. Very nearly the same curve.
-linear                     Straight lines between keyframes, which is what the
-                           panel did before smoothing was added. The motion
+bezier (smooth)            Default. Velocity carries smoothly through the
+                           keyframe and the brain never swings past the pose
+                           you set.
+cubic hermite (smooth)     Very nearly the same curve as bezier.
+linear                     Straight lines between keyframes; the motion
                            changes direction abruptly at each keyframe.
 bezier in, hold            Arrive smoothly, then freeze on this pose until the
                            next keyframe.
 hermite in, hold           As above, arriving along a Hermite tangent.
 linear in, hold            Arrive in a straight line, then freeze.
-linear in, bezier out      Arrive in a straight line and leave along it, easing
-                           out with a Bezier. May swing past the next pose.
+linear in, bezier out      Arrive in a straight line and ease out. May swing
+                           past the next pose.
 linear in, hermite out     As above with a Hermite. May swing past the next
                            pose.
 =========================  ====================================================
 
-The two "smooth" options and the three holds stay within the poses you set. The two "linear in" options carry the incoming speed out of the keyframe and so can overshoot, which is useful for a sense of momentum and unhelpful if you need the camera to stop exactly where you put it.
+The "linear in, … out" options carry the incoming speed out of the keyframe,
+which gives a sense of momentum but means the camera may not stop exactly
+where you put it.
 
-The same eight modes are available when rendering from python, either for a whole animation::
+Rendering
+^^^^^^^^^
+
+Choose the format in the render form:
+
+* **PNG frames (.zip)**: one lossless PNG per frame, transparent outside the
+  brain. Use these when frames must match a flatmap from
+  ``cortex.quickflat.make_png``, and tick **match quickflat size** so flat
+  keyframes are framed the same way.
+* **MP4 video**: H.264, lossy, on a black background. Only available when
+  the viewer is opened on ``localhost``, over ``https``, or from a local
+  file.
+
+To render from Python instead, with the same smoothing options::
 
     viewer.make_movie_views(animation, interpolation="Bezier")
 
-or per keyframe, by giving a keyframe its own ``interpolation`` key — which is what the panel does. The browser and ``cortex.webgl.interpolation`` share their arithmetic, so a movie rendered from python matches the preview played in the viewer. The older whole-animation easings ``"linear"``, ``"smoothstep"`` and ``"smootherstep"`` still work, but ease each pair of keyframes separately and cannot be combined with per-keyframe modes.
 
-**render animation** builds the movie in the browser and downloads it as one file, the way **Save image** does — so it lands on the computer running the browser, wherever that browser saves downloads, and the server writes nothing. It works in static viewers made with :func:`cortex.webgl.make_static` too. Choose the format in the render form:
+See also
+~~~~~~~~
 
-* **PNG frames (.zip)** — one lossless PNG per frame, transparent outside the brain, named after the animation's frame numbers inside a folder named after the movie (``brainmovie/brainmovie_00000.png``, …). These are the frames to use when they must match a flatmap from ``cortex.quickflat.make_png``. A zip holds at most 65,535 frames and 4 GiB; render a shorter range of frames if a movie is larger than that.
-* **MP4 video** — H.264, encoded by the browser itself (WebCodecs). It is lossy and has no transparency, so frames are laid on black, as the viewer shows them. Browsers only offer video encoding in a secure context — a viewer opened on ``localhost``, over ``https``, or from a local file — so the option is unavailable when a viewer is reached over plain http from another machine. The largest size depends on the browser's encoder, and a size it cannot encode is refused before rendering starts; an odd width or height gets one extra row or column of black, since H.264 needs even dimensions.
+* :doc:`/webgl` for opening a viewer, and :doc:`/webgl_controls` for its
+  other controls.
+* :doc:`/database` for the ``views`` directory.
+* :func:`cortex.export.save_3d_views` for saving views of a dataset to
+  image files from a script.
+
+
+Implementation notes
+~~~~~~~~~~~~~~~~~~~~
+
+Details for scripting the viewer and for developers.
+
+**Default views.** They are built from the same tables
+:func:`cortex.export.save_3d_views` uses, and can be inspected from
+Python::
+
+    from cortex.export.save_views import default_subject_views
+    default_subject_views()["dorsal"]
+    default_subject_views(subject="S1")["dorsal"]   # with S1's framing
+
+Each view but ``flat`` fixes the camera's aim and distance: the camera aims
+at the middle of the surface the view shows, from the distance at which
+that brain fills 85% of a 4:3 frame (``FRAMING_FILL`` and
+``FRAMING_ASPECT`` in ``cortex.export.save_views``); a wider window simply
+has more room either side. Because brains differ in size, and inflated
+surfaces in shape, this is fitted to each subject's surfaces, as the viewer
+lays them out, the first time a viewer opens that subject. It is cached as
+``default_view_framing.json`` in the subject's cache directory and refitted
+when a surface file changes.
+
+**The flat view.** It names no camera angle, because the controls hold the
+camera square-on to a flat surface and discard any azimuth and altitude
+(unless the surface's ``allow_tilt`` is on). Leaving them out keeps an
+animation from spinning the brain as it flattens, and from overwriting the
+folded angle it returns to when it unfolds; flat views and keyframes
+captured in the viewer leave them out for the same reason. It carries no
+zoom either: clicking it frames the flatmap the way ``quickflat`` frames
+its image, looking at the middle of the flatmap from the distance at which
+the field of view spans it. Rendered at quickflat's pixel size, the frame
+is the PNG ``make_png`` writes, at the same position and scale (a plane
+square-on to the perspective camera projects as a uniform scaling).
+
+This framing is only applied on request. Setting the flat view from Python
+with ``_set_view`` leaves the camera where it is, so
+:func:`cortex.export.save_3d_views` and other scripts render as before; ask
+for it with ``handle.fit_flat_view()``, and ``getImage`` then re-frames it
+for the image it writes, whatever the window shape. In the render form,
+**match quickflat size** fills in the subject's quickflat size and frames
+flat keyframes for it, including existing ones; typing another size frames
+them for that size instead. A view saved under the name ``flat`` replaces
+all of this, framing included, since a saved view records its camera
+distance.
+
+**Camera targets.** The camera keeps two targets (the point it orbits and
+looks at), one for the folded brain and one for the flatmap, and moves
+between them as the surface unfolds. Views store them as ``camera.target``
+(folded) and ``camera.flat_target``, so animating from a folded pose into
+the flat view and back returns the brain exactly to its starting place. The
+flat target starts at the middle of the flatmap. A flat view saved before
+``camera.flat_target`` existed stores its flat target as ``camera.target``,
+and is still read that way.
+
+**Saved views.** ``retrieve_new_views`` returns views in the same format as
+``viewer._capture_view()``. ``save_new_views`` returns a dict mapping each
+name to the file it was written to. A stored view is no longer "new": it
+moves into the **camera > views** menu of the running viewer and is not
+returned by ``retrieve_new_views`` again, so calling ``save_new_views``
+twice does not rewrite the same files.
+
+**Interpolation.** A keyframe's own ``interpolation`` key sets its smoothing,
+which is what the panel does. The browser and ``cortex.webgl.interpolation``
+share their arithmetic, so a movie rendered from Python matches the preview
+in the viewer. The older whole-animation easings ``"linear"``,
+``"smoothstep"`` and ``"smootherstep"`` still work, but ease each pair of
+keyframes separately and cannot be combined with per-keyframe modes.
+
+**Rendering.** The server writes nothing; the file lands wherever the
+browser saves downloads. PNG frames are named after the animation's frame
+numbers inside a folder named after the movie
+(``brainmovie/brainmovie_00000.png``, …); a zip holds at most 65,535 frames
+and 4 GiB, so render a shorter range of frames for larger movies. MP4 is
+encoded by the browser itself (WebCodecs), which browsers only allow in a
+secure context. The largest size depends on the browser's encoder, and a
+size it cannot encode is refused before rendering starts; an odd width or
+height gets one extra row or column of black, since H.264 needs even
+dimensions.
