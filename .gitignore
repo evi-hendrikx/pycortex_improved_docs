@@ -65,6 +65,7 @@ docs/auto_examples
 docs/generated
 docs/colormaps.rst
 docs/sg_execution_times.rst
+docs/features/*.gif
 
 # Outputs the example gallery writes into the source tree when docs are built
 examples/quickflat/flatmap_comparison.gif
