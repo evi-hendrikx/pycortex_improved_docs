@@ -1,5 +1,5 @@
-Glossary
-========
+Core concepts
+=============
 
 Short definitions of terms used throughout the pycortex docs without
 re-explaining them every time. If you're new to pycortex, read

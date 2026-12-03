@@ -1,9 +1,9 @@
-Overview: what pycortex is for
-===============================
+Getting started
+===============
 
 Start here: what pycortex is for and how data flows through it.
 To find the right page for whatever you're trying to do, see
-:ref:`which-page`. If a term below is unfamiliar, check the :doc:`glossary`.
+:ref:`which-page`. If a term below is unfamiliar, check the :doc:`glossary <glossary>`.
 
 The end goal: an interactive viewer, that can switch from folded, to inflated and flat surfaces
 and that can display your data, ROIs and other anatomical data. Two
@@ -91,6 +91,8 @@ optional extras and the example gallery. Recently added features include:
   camera views, and build keyframe animations rendered frame by frame.
 * :doc:`features/bumpy_flatmap` — give the flatmap shaded relief, so the
   folding stays readable after unfolding.
+* :doc:`features/timeseries_panel` — click a voxel to plot its timecourse,
+  and click the plot to move the brain to that timepoint.
 
 :doc:`auto_examples/index` has plenty more — most examples are short and
 meant to be copied and adapted directly rather than read end to end.

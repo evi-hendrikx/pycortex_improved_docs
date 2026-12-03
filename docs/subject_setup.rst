@@ -1,5 +1,5 @@
-Pipeline for building a subject
-===============================
+Setting up subjects
+===================
 
 Pycortex needs a triangular mesh of each subject's cortical surface before
 it can put any functional data on a flatmap or in the WebGL viewer. The

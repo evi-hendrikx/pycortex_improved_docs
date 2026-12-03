@@ -7,7 +7,7 @@ Pycortex Documentation
 
 Pycortex is a software package for generating beautiful interactive 3D visualizations of fMRI data projected onto cortical surface models. It can also generate high quality 2D flattened cortical visualizations.
 
-New to pycortex? Start with the :doc:`overview` page for the mental model, and the :doc:`glossary` for terms used throughout these docs.
+New to pycortex? Start with the :doc:`overview` page for the mental model, and the :doc:`glossary <glossary>` for terms used throughout these docs.
 
 .. _which-page:
 
@@ -76,33 +76,36 @@ jump in based on what you already have:
    quickflat
    webgl
    colormaps
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: Advanced visualization
+
+   Camera views and animations (NEW!) <features/camera_views_animations>
+   Bumpy flatmap (NEW!) <features/bumpy_flatmap>
+   Timeseries panel (NEW!) <features/timeseries_panel>
+
 
 .. toctree::
    :maxdepth: 2
    :hidden:
    :caption: Core concepts
 
+   glossary
    database
    transforms
    masks
    mapping
 
-.. toctree::
-   :maxdepth: 2
-   :hidden:
-   :caption: Features
-
-   Camera views and animations (NEW!) <features/camera_views_animations>
-   Bumpy flatmap (NEW!) <features/bumpy_flatmap>
-   auto_examples/index
 
 .. toctree::
    :maxdepth: 2
    :hidden:
    :caption: Reference
 
-   glossary
+   auto_examples/index
    api_reference_flat
+   webgl_controls
    indices
 
 .. _citation:

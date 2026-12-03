@@ -1,5 +1,5 @@
-Pipeline for plotting data
-==========================
+Visualizing data
+================
 
 Once a subject has surfaces and a transform (see :doc:`subject_setup`),
 plotting takes two steps: wrap your data in a :term:`dataview`, then show it.

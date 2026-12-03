@@ -13,3 +13,19 @@ div.sphinxsidebar p.caption {
         color: #fff;
     }
 }
+
+/* Captions that link to a landing page (sidebar_caption_links in conf.py). */
+div.sphinxsidebar p.caption a {
+    color: inherit;
+    border-bottom: none;
+}
+
+div.sphinxsidebar p.caption a:hover {
+    border-bottom: 1px solid;
+}
+
+/* The landing page's own section links, shown under its caption. */
+div.sphinxsidebar ul.caption-sections {
+    list-style: square;
+    margin-left: 20px;
+}
