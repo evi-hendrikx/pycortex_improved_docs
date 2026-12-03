@@ -6,14 +6,15 @@ camera angles, and the **create animation** panel turns a series of poses
 into a movie. Views are stored in the subject's ``views`` directory; see
 :doc:`/database`.
 
-.. TODO image: the camera > views menu and the animation panel, or a short
-   GIF of a rendered animation. Save it in docs/features/ and uncomment:
+.. Made by make_camera_views_animations_gif.py in this directory.
 
-   .. image:: camera_views_animations.gif
-      :width: 80%
-      :align: center
-      :alt: The viewer's animation panel, with keyframes marked on the frame
-            slider, and the brain moving between two saved views.
+.. image:: camera_views_animations.gif
+   :width: 100%
+   :align: center
+   :alt: Views picked from the camera > views menu are added as keyframes in
+         the animation panel, marked as dots on its frame slider. Played
+         back, the brain moves from the left to the right side, inflates,
+         turns to look from above, flattens, and returns.
 
 
 Default views

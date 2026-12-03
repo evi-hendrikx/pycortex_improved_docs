@@ -7,15 +7,16 @@ viewer. Clicking or dragging along the plot moves the brain to that
 timepoint. It works in dynamic viewers from ``cortex.webshow``, not in
 static ones.
 
-.. TODO image: the panel open under the brain, with two traces (e.g.
-   actual and predicted from the encoding-model example) and the playhead.
-   Save it in docs/features/ and uncomment:
+.. Made by make_timeseries_panel_gif.py in this directory.
 
-   .. image:: timeseries_panel.png
-      :width: 80%
-      :align: center
-      :alt: The viewer with the timeseries panel open below the brain,
-            plotting the actual and predicted timecourse of one voxel.
+.. image:: timeseries_panel.gif
+   :width: 90%
+   :align: center
+   :alt: The viewer with the timeseries panel open below a flatmap of the
+         encoding-model example. Clicking a voxel plots its predicted and
+         actual timecourse with a stimulus as reference; dragging along the
+         plot moves the brain through time, and clicking a voxel tuned to the
+         other stimulus replots the panel.
 
 
 Using it

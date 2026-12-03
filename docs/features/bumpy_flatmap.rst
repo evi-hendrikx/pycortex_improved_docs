@@ -5,14 +5,15 @@ The ``bumpy_flatmap`` surface control in the :doc:`/webgl` gives the flatmap
 shaded relief, so the gyri and sulci stay readable after unfolding, even
 under data.
 
-.. TODO image: the same flatmap with bumpy_flatmap off and on, or a GIF of
-   the unfold. Save it in docs/features/ and uncomment:
+.. Made by make_bumpy_flatmap_gif.py in this directory.
 
-   .. image:: bumpy_flatmap.png
-      :width: 80%
-      :align: center
-      :alt: A flatmap without relief next to the same flatmap with
-            bumpy_flatmap on, where gyri read as ridges and sulci as valleys.
+.. image:: bumpy_flatmap.gif
+   :width: 80%
+   :align: center
+   :alt: A brain unfolding into a flatmap with bumpy_flatmap on, so gyri
+         read as ridges and sulci as valleys. The relief is switched off and
+         on, then the flatmap is tilted and its relief exaggerated with
+         bumpy_flatmap_scale.
 
 
 Using it

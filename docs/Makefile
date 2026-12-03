@@ -14,7 +14,7 @@ ALLSPHINXOPTS   = -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) .
 # the i18n builder cannot share the environment and doctrees with the others
 I18NSPHINXOPTS  = $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) .
 
-.PHONY: help clean html dirhtml singlehtml pickle json htmlhelp qthelp devhelp epub latex latexpdf text man changes linkcheck doctest gettext
+.PHONY: help clean feature-gifs html dirhtml singlehtml pickle json htmlhelp qthelp devhelp epub latex latexpdf text man changes linkcheck doctest gettext
 
 help:
 	@echo "Please use \`make <target>' where <target> is one of"
@@ -42,7 +42,17 @@ clean:
 	-rm -rf $(BUILDDIR)/*
 	-rm -rf generated
 
-html:
+# The GIFs on the Features pages, rendered by features/make_<name>_gif.py in
+# a headless browser (Playwright). Not in git: made when missing or older
+# than their script; delete one to remake it.
+FEATURE_GIFS = $(patsubst features/make_%_gif.py,features/%.gif,$(wildcard features/make_*_gif.py))
+
+features/%.gif: features/make_%_gif.py
+	python $<
+
+feature-gifs: $(FEATURE_GIFS)
+
+html: $(FEATURE_GIFS)
 	python colormap_rst.py
 	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(BUILDDIR)/html
 	@echo
