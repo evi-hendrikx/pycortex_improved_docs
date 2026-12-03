@@ -46,7 +46,8 @@ browser refuses to load the data from ``file://`` paths). Locally,
 
 Both take any :doc:`dataview </dataset>`, or a dict of named dataviews to
 switch between in the viewer (with **+**/**-**). A 4D ``Volume`` or 2D
-``Vertex`` is played back as a movie. Useful options:
+``Vertex`` is played back as a movie; see :doc:`/features/timeseries_panel`
+to plot the timecourse of one voxel. Useful options:
 
 * ``overlays_visible`` / ``labels_visible``: which overlay layers (``'rois'``,
   ``'sulci'``, …) and labels are shown at the start.
@@ -75,6 +76,12 @@ Controlling the viewer from Python
     viewer.save_view("S1", "my_view")                 # save the camera view
     viewer.get_view("S1", "my_view")                  # and restore it
 
+``addData`` shows new dataviews without restarting the viewer; passing a
+name that is already shown replaces it, so one map can be updated in a
+loop. A page reload keeps everything added so far. The data must belong to
+a subject the viewer was opened with, as surfaces cannot be added to a
+running viewer (``ValueError`` otherwise).
+
 ``viewer.makeMovie`` renders an animation between keyframes to PNG frames.
 See :doc:`/features/camera_views_animations` for saved views and
 animations.
@@ -91,136 +98,7 @@ Using the viewer
 Drag to rotate the brain (or to pan, once it is flat), shift-drag to pan,
 and scroll or pinch to zoom. Press **h** for the keyboard shortcuts, and
 use the **Open Controls** button in the upper right corner for display
-options. The full lists are in :ref:`webgl-reference` below.
+options. The full lists are in :doc:`webgl_controls`.
 
 For how the viewer renders data with :term:`pixel-wise sampling`, and the
 design behind it, see the :ref:`pycortex paper <citation>`.
-
-
-.. _webgl-reference:
-
-Reference: viewer controls
---------------------------
-
-Lookup tables for the keyboard, mouse and control panel. You don't need
-them to get started.
-
-
-Keyboard shortcuts
-^^^^^^^^^^^^^^^^^^
-
-The same list is shown in the viewer when you press **h**.
-
-=============   ====================================
-Key             Action
-=============   ====================================
-f               flatten brain
-i 	            inflate brain
-k 	            inflate brain to surface cuts
-r               fold brain into original coordinates (without moving camera)
-t               reset entire view (fold brain, reset camera position, rotation, and zoom)
-shift + wheel   change inflation level
-p               show pial surface
-u               show fiducial surface
-y               show white matter surface
-l               toggle labels
-h               toggle keyboard shortcut overview
-+/-	            switch between datasets
-e               toggle X slice
-d               toggle Y slice
-c               toggle Z slice
-q/w             switch between X slices
-a/s             switch between Y slices
-z/x             switch between Z slices
-o               toggle data opacity
-m               toggle multiple layers
-alt + wheel     change cortical depth
-shift + l       toggle left hemisphere
-shift + r       toggle right hemisphere
-shift + s       save current view as png
-=============   ====================================
-
-
-Mouse and trackpad controls
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-The camera is driven directly from the 3D view.
-
-============================   ====================================
-Action                         Effect
-============================   ====================================
-left-click and drag            rotate the brain (pan, when flattened)
-shift or middle-click + drag   pan the view
-ctrl or right-click + drag     zoom in and out
-scroll wheel                   zoom in and out
-pinch                          zoom in and out
-============================   ====================================
-
-Pinch-to-zoom works both on laptop trackpads and on touchscreens, and zooms the
-brain rather than the surrounding web page.
-
-View controls
-^^^^^^^^^^^^^
-
-The control panel opened by **Open Controls** (upper right corner).
-
-Camera controls
-***************
-
-======== =====================================================
-name     description
-======== =====================================================
-azimuth  camera rotation within the xy plane
-altitude angle above the xy plane
-radius   zoom level
-fold     fold brain into original coordinates
-reset    reset entire view (position, rotation, zoom, fold)
-inflate  inflate cortical surface
-flatten  flatten cortical surface
-======== =====================================================
-
-
-Surface controls
-****************
-
-=================== ==================================
-name                description
-=================== ==================================
-unfold              level of unfolding
-pivot               angle between hemispheres
-shift               distance between hemispheres
-depth               cortical depth
-bumpy_flatmap       give the flatmap relief
-bumpy_flatmap_scale how much to exaggerate that relief
-left                toggle left hemisphere
-right               toggle right hemisphere
-=================== ==================================
-
-
-Lighting controls
-*****************
-
-These live in the ``lighting`` sub-menu of the surface controls.
-
-==================== ==========================================================
-name                 description
-==================== ==========================================================
-topleft_lighting     crossfade from the default headlight (0) to a light from
-                     the upper left (1)
-uniform_illumination how flat and shadowless the illumination is, 0 to 1
-specularity          specular reflection level
-==================== ==========================================================
-
-See :doc:`/features/bumpy_flatmap` for how unfolding drives these,
-and for the ``bumpy_flatmap`` relief.
-
-
-Overlay controls
-****************
-
-======= ===================
-name 	description
-======= ===================
-visible toggle roi outlines
-labels  toggle roi labels
-======= ===================
