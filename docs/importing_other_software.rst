@@ -56,63 +56,29 @@ already been segmented with FreeSurfer_::
 
 This reads from the FreeSurfer subject directory,
 ``$SUBJECTS_DIR/{freesurfer_subject}/``, and writes into the pycortex filestore entry
-for the subject, ``{filestore}/{pycortex_subject}/``. Only the files listed below are
-copied over. Note that ``import_subj`` overwrites any pre-existing pycortex subject
-of the same name, including all blender cuts, masks and transforms, and deletes all
-cached files for that subject.
-
-Anatomical volumes are converted with ``mri_convert``:
-
-======================  =============================  ==========================
-FreeSurfer file         pycortex file                  Contents
-======================  =============================  ==========================
-``mri/T1.mgz``          ``anatomicals/raw.nii.gz``     T1-weighted anatomical
-``mri/aseg.mgz``        ``anatomicals/aseg.nii.gz``    Automatic segmentation
-``mri/wm.mgz``          ``anatomicals/raw_wm.nii.gz``  White matter segmentation
-======================  =============================  ==========================
-
-Surfaces are imported for both hemispheres (``lh`` and ``rh``) and are converted with
-``mris_convert --to-scanner``, so that they are stored in the same coordinate system
-as the anatomical volumes rather than in the FreeSurfer TKR coordinate system (whose
-center is set to FOV/2). As a consequence, the imported surfaces will look misaligned
-with the anatomical volumes if you load them in ``freeview``, which expects TKR
-coordinates. This is expected: the surfaces in the pycortex filestore are only meant to
-be used by pycortex.
-
-==========================  =============================  ======================
-FreeSurfer file             pycortex file                  Contents
-==========================  =============================  ======================
-``surf/?h.smoothwm``        ``surfaces/wm_?h.gii``         White matter surface
-``surf/?h.pial``            ``surfaces/pia_?h.gii``        Pial surface
-``surf/?h.inflated``        ``surfaces/inflated_?h.gii``   Inflated surface
-==========================  =============================  ======================
-
-The surface imported as ``wm`` is whichever surface is named by the
-``whitematter_surf`` argument, so the first row above is really
-``surf/?h.{whitematter_surf}``. It defaults to ``smoothwm``, but that surface is
-smoothed and may not be appropriate for every use; ``white`` is a good alternative.
-
-Surface info files hold one value per vertex. Both hemispheres are stored together in
-a single ``.npz`` file, under the keys ``left`` and ``right``. Note that the values are
-stored **negated** with respect to the FreeSurfer values.
-
-==========================  ================================  ==================
-FreeSurfer files            pycortex file                     Contents
-==========================  ================================  ==================
-``surf/?h.sulc``            ``surface-info/sulcaldepth.npz``  Sulcal depth
-``surf/?h.thickness``       ``surface-info/thickness.npz``    Cortical thickness
-``surf/?h.curv``            ``surface-info/curvature.npz``    Curvature
-==========================  ================================  ==================
-
-``import_subj`` also (re-)generates the fiducial surfaces, halfway between the white
-matter and the pial surfaces, which are used for cutting and flattening. Those are
-written back into the *FreeSurfer* subject directory as ``surf/?h.fiducial``, not into
-the pycortex filestore.
-
-Labels and annotations are not imported; see ``cortex.freesurfer.get_label``.
+for the subject, ``{filestore}/{pycortex_subject}/``. Only the files described in
+:ref:`database-freesurfer-imported-files` are copied over. Note that ``import_subj``
+overwrites any pre-existing pycortex subject of the same name, including all blender
+cuts, masks and transforms, and deletes all cached files for that subject.
 
 With ``autoflatten=True`` (the default), ``import_subj`` also cuts and
 flattens the surfaces; see :doc:`flattening`.
+
+.. _database-freesurfer-imported-files:
+
+What gets imported
+~~~~~~~~~~~~~~~~~~
+
+``import_subj`` copies the T1, ``aseg`` and ``wm`` volumes, the white matter,
+pial and inflated surfaces, and the curvature, sulcal depth and thickness;
+:func:`cortex.freesurfer.import_subj` lists the exact files. Labels and
+annotations are not imported; see ``cortex.freesurfer.get_label``.
+
+* Surfaces are stored in scanner coordinates (``mris_convert --to-scanner``),
+  not FreeSurfer's TKR coordinates, so they look misaligned with the anatomy
+  in ``freeview``. This is expected: they are only meant for pycortex.
+* The ``wm`` surface is ``smoothwm`` by default, which is smoothed; pass
+  ``whitematter_surf='white'`` for the unsmoothed one.
 
 .. _FreeSurfer: http://surfer.nmr.mgh.harvard.edu/
 
