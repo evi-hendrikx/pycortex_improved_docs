@@ -101,7 +101,7 @@ version = ".".join(release.split(".")[:2])
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
-exclude_patterns = ['_build']
+exclude_patterns = ['_build', 'features/_template.rst']
 
 # The reST default role (used for this markup: `text`) to use for all documents.
 #default_role = None
@@ -182,6 +182,71 @@ html_sidebars = {
         'searchbox.html',
     ]
 }
+
+# Sidebar captions (from the toctrees in index.rst) that link to a landing
+# page. The landing page stays in its toctree, so ordering and prev/next links
+# are unchanged, but its own sidebar entry is dropped in favor of the caption.
+# On the landing page itself, its section links appear under the caption.
+sidebar_caption_links = {
+    'Getting started': 'overview',
+    'Setting up subjects': 'subject_setup',
+    'Visualizing data': 'plotting',
+    'Core concepts': 'glossary',
+}
+
+
+def _link_sidebar_captions(app, pagename, templatename, context, doctree):
+    from docutils import nodes
+    from sphinx.environment.adapters.toctree import global_toctree_for_doc
+
+    builder = app.builder
+
+    def toctree(collapse=True, **kwargs):
+        # Same as StandaloneHTMLBuilder._get_local_toctree, plus the rewrite.
+        kwargs.setdefault('includehidden', False)
+        if kwargs.get('maxdepth') == '':
+            kwargs.pop('maxdepth')
+        tree = global_toctree_for_doc(app.env, pagename, builder,
+                                      tags=builder.tags, collapse=collapse,
+                                      **kwargs)
+        if tree is None:
+            return ''
+        for caption in list(tree.findall(nodes.title)):
+            target = sidebar_caption_links.get(caption.astext())
+            if target is None:
+                continue
+            is_current = target == pagename
+            uri = '#' if is_current else builder.get_relative_uri(pagename, target)
+            link = nodes.reference('', '', *caption.children, internal=True,
+                                   refuri=uri)
+            if is_current:
+                link['classes'].append('current')
+            caption.children = []
+            caption += link
+            # Drop the landing page's own entry from the list below the caption.
+            parent = caption.parent
+            entries = caption.next_node(nodes.bullet_list, descend=False,
+                                        siblings=True)
+            if entries is None:
+                continue
+            target_uri = '' if is_current else uri
+            for item in list(entries.children):
+                ref = next(item.findall(nodes.reference), None)
+                if ref is None or ref.get('refuri', '').split('#')[0] != target_uri:
+                    continue
+                sublists = [n for n in item.children if isinstance(n, nodes.bullet_list)]
+                entries.remove(item)
+                for sub in sublists:
+                    sub['classes'].append('caption-sections')
+                    parent.insert(parent.index(caption) + 1, sub)
+                break
+        return builder.render_partial(tree)['fragment']
+
+    context['toctree'] = toctree
+
+
+def setup(app):
+    app.connect('html-page-context', _link_sidebar_captions)
 
 # Additional templates that should be rendered to pages, maps page names to
 # template names.
