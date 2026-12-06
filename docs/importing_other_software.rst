@@ -95,22 +95,29 @@ simplest route is to import its FreeSurfer subject directory (see
     import cortex
     cortex.freesurfer.import_subj(
         "sub-01",
-        pycortex_subject="sub01",
         freesurfer_subject_dir="/path/to/derivatives/sourcedata/freesurfer",
     )
+
+Keep the FreeSurfer subject name, and set ``$SUBJECTS_DIR`` to that same
+folder before :doc:`aligning <align>`: the aligners look the subject up
+there under its pycortex name.
 
 ``cortex.fmriprep.import_subj`` copies fMRIPrep's own GIFTI surfaces,
 ``T1w`` and ``aseg`` instead. It only reads the legacy output layout
 (``<source_dir>/fmriprep/sub-<label>/anat`` and
-``<source_dir>/freesurfer/sub-<label>``, the default before fMRIPrep 21.0)
-and does not create flat surfaces. See
+``<source_dir>/freesurfer/sub-<label>``, the default before fMRIPrep 21.0),
+expects ``smoothwm`` and ``inflated`` surfaces, which current fMRIPrep no
+longer writes, and does not create flat surfaces. See
 :ref:`sphx_glr_auto_examples_import_surface_import_fmriprep.py`.
 
 **Transform.**
 
 * BOLD in ``T1w`` space (``--output-spaces T1w``): the BOLD and the surfaces
   already share scanner coordinates, so the transform is the identity
-  matrix (see :ref:`shared-world-space`).
+  matrix (see :ref:`shared-world-space`). This holds if fMRIPrep's
+  ``from-fsnative_to-T1w`` transform in ``anat/`` is the identity, i.e.
+  FreeSurfer's ``T1.mgz`` lines up exactly with fMRIPrep's ``T1w``; check
+  that file first.
 * BOLD in native space: fMRIPrep stores the BOLD-to-T1w registration as an
   ITK transform, which pycortex does not read. Either request ``T1w``
   outputs, or compute a transform from the native ``boldref`` with
@@ -133,7 +140,8 @@ plot fs_LR data on it like any other vertex data::
     cortex.hcp.download_fs_lr()
     img = nib.load("data.dscalar.nii")
     lh_idx, rh_idx = cortex.hcp.get_cifti_vertex_indices(img)
-    data = cortex.hcp.cifti_to_surface(img.get_fdata()[0], lh_idx, rh_idx)  # 64984 vertices
+    cortical = img.get_fdata()[0][:len(lh_idx) + len(rh_idx)]  # drop subcortical grayordinates
+    data = cortex.hcp.cifti_to_surface(cortical, lh_idx, rh_idx)  # 64984 vertices
     cortex.quickshow(cortex.Vertex(data, "32k_fs_LR"))
 
 CIFTI files only store cortical vertices outside the medial wall;
@@ -170,12 +178,14 @@ white-matter and pial meshes with matching vertices works: create the
 subject and write each surface into it as GIFTI::
 
     import cortex
+    import numpy as np
     import os
 
     cortex.db.make_subj("sub01")
     surf_dir = os.path.join(cortex.db.filestore, "sub01", "surfaces")
     for hemi, (pts, polys) in [("lh", lh_wm), ("rh", rh_wm)]:
-        cortex.formats.write_gii(os.path.join(surf_dir, f"wm_{hemi}.gii"), pts, polys)
+        # GIFTI only stores int32 triangles
+        cortex.formats.write_gii(os.path.join(surf_dir, f"wm_{hemi}.gii"), pts, polys.astype(np.int32))
     # repeat for "pia" and, for the WebGL viewer, "inflated"
     cortex.db.reload_subjects()
 
@@ -198,9 +208,12 @@ AFNI / SUMA
 
 * **Volume data**: ``nibabel`` reads BRIK/HEAD directly; pass the array to
   :class:`cortex.Volume` as usual.
-* **Transform**: AFNI matrices (``3dAllineate``, ``@auto_tlrc``) are in
-  DICOM (LPS) coordinates; flip them to RAS before saving them (see
-  :ref:`import-transforms`), or compute a new one with :doc:`align`.
+* **Transform**: ``3dAllineate -1Dmatrix_save`` writes a matrix from the
+  ``-base`` to the ``-source`` dataset, in AFNI's DICOM (LPS) coordinates.
+  Run it with the anatomical as base and the functional as source, so the
+  matrix goes from anatomy to function like a ``magnet`` transform, then
+  flip it to RAS before saving it (see :ref:`import-transforms`). Or compute
+  a new one with :doc:`align`.
 
 
 .. _import-brainvoyager:

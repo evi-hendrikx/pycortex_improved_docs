@@ -62,26 +62,16 @@ the Talairach transform and strips the skull. It takes about 30-40 minutes:
 
 Then check that no large pieces of eye or skull were left behind. Small
 leftovers can usually stay, since autorecon2 finds the brain surfaces
-accurately anyway. To review and edit, open the subject in FreeView::
+accurately anyway. At this stage the skull-stripped ``brainmask.mgz`` is the
+only result to check; open it over the unstripped ``T1.mgz``:
 
-    import cortex
-    cortex.segment.edit_segmentation('Subject')
+.. code-block:: shell
 
-This loads the subject's ``aseg.mgz``, ``brainmask.mgz`` and ``wm.mgz``
-volumes with the white matter (``smoothwm``, yellow) and pial (blue)
-surface outlines. Delete leftover tissue from ``brainmask.mgz`` with
-FreeView's voxel-editing tools (see FreeView's own documentation), and save.
+    freeview -v $SUBJECTS_DIR/Subject/mri/T1.mgz $SUBJECTS_DIR/Subject/mri/brainmask.mgz
 
-After you close FreeView, ``edit_segmentation`` prints the command that
-regenerates the surfaces from your edits:
-
-.. code-block:: python
-
-    cortex.segment.run_freesurfer_recon('Subject', 'wm')   # after editing wm.mgz
-    cortex.segment.run_freesurfer_recon('Subject', 'pia')  # after editing brainmask.mgz
-
-(``cortex.segment.fix_wm`` and ``fix_pia``, which used Mayavi and tkmedit,
-are deprecated in favor of ``edit_segmentation``.)
+Delete leftover tissue from ``brainmask.mgz`` with FreeView's voxel-editing
+tools (see FreeView's own documentation), save, and go on to autorecon2,
+which starts from your edited brainmask.
 
 
 4. Autorecon2: build the surfaces and fix the white matter
@@ -95,8 +85,20 @@ hours:
     recon-all -autorecon2 -s Subject
 
 The surfaces are not completely accurate yet, and correcting them is the
-most time-consuming part of segmentation. Start with the white matter
-surface. Open the subject with ``edit_segmentation`` and, in ``wm.mgz``:
+most time-consuming part of segmentation. To review and edit, open the
+subject in FreeView::
+
+    import cortex
+    cortex.segment.edit_segmentation('Subject')
+
+This loads the subject's ``aseg.mgz``, ``brainmask.mgz`` and ``wm.mgz``
+volumes with the white matter (``smoothwm``, yellow) and pial (blue)
+surface outlines. After you close FreeView, it prints the command that
+regenerates the surfaces from your edits.
+(``cortex.segment.fix_wm`` and ``fix_pia``, which used Mayavi and tkmedit,
+are deprecated in favor of ``edit_segmentation``.)
+
+Start with the white matter surface. In ``wm.mgz``:
 
 * delete voxels that the white matter outline takes in but shouldn't, such
   as gray matter or leftover eye or skull;
