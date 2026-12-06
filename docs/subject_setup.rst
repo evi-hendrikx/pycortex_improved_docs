@@ -17,13 +17,14 @@ this :term:`fiducial surface` that keep its vertices (see
 If you already have surfaces from FreeSurfer, fMRIPrep, HCP or another
 tool, start at :doc:`importing_other_software`. Building a subject from
 scratch has these phases. Steps 1–3 are needed to show volume data on a
-flatmap; steps 2 and 3 can be done in either order; step 4 is optional.
+flatmap; step 4 is optional.
 
 **1. Segmentation (required)**
 
 FreeSurfer automatically finds the white matter and gray matter in the anatomical scan and builds the surfaces. It is good but not perfect, so you will need to check its results and correct the surfaces. See :doc:`segmentation_guide`.
 
-Once the segmentation is done, import the subject into pycortex with ``cortex.freesurfer.import_subj``. See :ref:`database-freesurfer-import`.
+Once the segmentation is done, import the subject into pycortex with ``cortex.freesurfer.import_subj``. See :ref:`database-freesurfer-import`. 
+Currently, by default this also does step 3 for you: it cuts and flattens the surfaces with autoflatten (if installed; see :doc:`flattening`), which takes 15-30 minutes. Pass ``autoflatten=False`` to skip it and flatten later or by hand.
 
 
 **2. Aligning functional data (required for volume data)**
@@ -33,7 +34,7 @@ Compute a transform from each functional scan to the anatomy with :doc:`align`. 
 
 **3. Cutting and flattening (required for flatmaps)**
 
-The surface is cut open and flattened, either automatically or by hand in Blender. ``import_subj`` flattens automatically by default. See :doc:`flattening`.
+The surface is cut open and flattened, either automatically or by hand in Blender. If ``import_subj`` already flattened the subject in step 1, this step is done; otherwise, it can be done before or after step 2. See :doc:`flattening`.
 
 
 **4. Labeling ROIs (optional)**

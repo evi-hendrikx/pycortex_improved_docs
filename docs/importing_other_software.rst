@@ -1,5 +1,5 @@
-Importing from other software
-=============================
+Importing subjects from various software
+========================================
 
 Every route into pycortex ends at the same place: a subject in the
 :doc:`filestore <database>` with surfaces and at least one transform (see

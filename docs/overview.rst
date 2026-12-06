@@ -76,11 +76,7 @@ pycortex does)**
             │
             └──► cortex.webshow    ->  interactive WebGL viewer
 
-For the steps with code, and the optional extras (colormaps, ROI and
-other layers, several maps at once), see :doc:`plotting`. For a single
-script that runs this whole diagram using only the bundled ``S1``
-subject, see
-:ref:`sphx_glr_auto_examples_quickstart_plot_pipeline_overview.py`.
+For the code, see :doc:`plotting`.
 
 **Phase 3: have fun exploring!**
 
