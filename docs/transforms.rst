@@ -12,14 +12,14 @@ from your own pipeline (see :ref:`adding-transforms`).
 Two representations of the same transform are stored, and they answer two
 different questions:
 
-* **magnet** space is the transform expressed in the scanner's physical
-  ("magnet isocenter") coordinates, as recorded in the NIfTI header
-  (``nibabel``'s ``affine``). It's the representation you'd use if you
-  needed to relate this transform to another scan's own affine, since it's
-  anchored to a physical frame rather than to any one file's array
-  indexing.
-* **coord** space is the same transform expressed directly in terms of
-  voxel *indices* of the :term:`reference image`, so pycortex can look up "which
+* **magnet** maps fiducial surface coordinates to the functional scan's
+  scanner ("magnet isocenter") coordinates, in millimetres. It doesn't
+  depend on how the reference image's voxels are indexed, so it is the
+  natural form for a matrix from your own pipeline (e.g. the identity when
+  both scans already share scanner coordinates).
+* **coord** is the same transform followed by the inverse of the reference
+  image's own affine (``nibabel``'s ``affine``), so it lands directly on
+  voxel *indices* of the :term:`reference image`. Pycortex can then look up "which
   voxel does this surface point fall into" without going through a
   physical-coordinate round trip for every lookup. This is the
   representation used for :doc:`mask <masks>` generation,

@@ -38,7 +38,7 @@ jump in based on what you already have:
    * - A function name to look up
      - :doc:`api_reference_flat`
    * - Used pycortex before, and want to see what's new
-     - The Features section in the sidebar, e.g.
+     - The Advanced visualization section in the sidebar, e.g.
        :doc:`features/camera_views_animations` and
        :doc:`features/bumpy_flatmap`
 

@@ -329,13 +329,16 @@ def get_cortical_mask(subject, xfmname, type='nearest'):
         Transform name
     type : str
         Mask type, one of {"cortical", "thin", "thick", "nearest", "line_nearest"}.
-          - 'cortical' includes voxels contained within the cortical ribbon, 
-          between the freesurfer-estimated white matter and pial surfaces. 
-          - 'thin' includes voxels that are < 2mm away from the fiducial surface. 
+          - 'cortical' includes voxels whose distance to the fiducial surface is
+            at most the cortical thickness at the nearest vertex: the cortical
+            ribbon plus about half a thickness on either side.
+          - 'thin' includes voxels that are < 2mm away from the fiducial surface.
           - 'thick' includes voxels that are < 8mm away from the fiducial surface.
-          - 'nearest' includes only the voxels overlapping the fiducial surface.
-          - 'line_nearest' includes all voxels that have any part within the cortical 
-            ribbon.
+          - 'nearest' includes only the voxels the fiducial surface's vertices
+            fall in (the voxels a 'nearest' mapper reads).
+          - 'line_nearest' includes the voxels sampled along the line from the
+            white matter to the pial surface at each vertex, i.e. every voxel
+            the cortical ribbon passes through.
 
     Returns
     -------
@@ -344,8 +347,7 @@ def get_cortical_mask(subject, xfmname, type='nearest'):
 
     Notes
     -----
-    "nearest" is a conservative "cortical" mask, while "line_nearest" is a liberal 
-    "cortical" mask.
+    "nearest" is the most conservative mask and "thick" the most liberal.
     """
     if type == 'cortical':
         ppts, polys = db.get_surf(subject, "pia", merge=True, nudge=False)
@@ -766,8 +768,9 @@ def get_roi_masks(subject, xfmname, roi_list=None, gm_sampler='cortical', split_
             for this input range from 1-3.
         The following will only work if you have used Freesurfer to define the subject's
         surface, and so have separate pial and white matter surfaces:
-        'cortical' - selection of all voxels with centers within the cortical ribbon
-            (directly computed from distance of each voxel from fiducial surface)
+        'cortical' - selection of voxels within 'cortical' mask: voxels whose distance
+            to the fiducial surface is at most the local cortical thickness (see
+            cortex.utils.get_cortical_mask())
         'thick' - selection of voxels within 'thick' mask (see cortex.get_mask())
         'thin' - selection of voxels within 'thin' mask (see cortex.get_mask())
         'cortical-liberal' - selection of all voxels that have any part within the

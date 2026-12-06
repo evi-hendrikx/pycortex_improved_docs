@@ -4,18 +4,14 @@
 Sanity-checking an alignment
 =================================
 
-Once you've computed a transform (see :doc:`/align`), how do you actually
-tell whether it's any good, short of squinting at FreeView? A quick,
-concrete check: run the transform's own EPI reference volume through
-itself and look at the result on the flatmap. Since real EPI data varies
-smoothly from one voxel to its neighbours, a good alignment carries that
-smoothness onto the surface as a smooth gradient. A bad alignment instead
-samples the reference volume at the wrong voxel for many neighbouring
-surface points, so the flatmap comes out patchy/speckled instead --
-neighbouring vertices end up pulling values from spatially unrelated
-voxels.
+Once you've computed a transform (see :doc:`/align`), the reliable check is
+to look at the surface contours over the reference image in FreeView, with
+``cortex.align.manual(subject, xfmname, inspect_only=True)``. A quicker
+first look: run the transform's own EPI reference volume through itself
+and look at the result on the flatmap. This only catches gross errors,
+such as large dark patches where the surface samples outside the brain.
 
-This example runs that check against the bundled ``S1`` subject's
+This example runs that first look against the bundled ``S1`` subject's
 ``fullhead`` transform, so there's nothing to align and nothing to
 download -- it's meant to show you what the check itself looks like, not
 to compute a new alignment (for that, see :doc:`/align`).
@@ -52,11 +48,12 @@ plt.show()
 # What to look for
 # -----------------
 # ``S1``'s ``fullhead`` transform is a real, previously-verified alignment,
-# so this should render as a smooth gradient across the cortex -- lighter
-# where the EPI signal was brighter, darker where it wasn't, with no sharp
-# pixel-to-pixel noise. If you run this same check on a transform of your
-# own and instead see fine-grained speckling (neighbouring patches of the
-# flatmap jumping between unrelated intensities), that's the flatmap
-# equivalent of the surface contours not hugging the anatomy in FreeView --
-# time to revisit the alignment, manually if necessary (see the
-# :ref:`manual alignment <manual-alignment>` section of :doc:`/align`).
+# so the surface samples brain everywhere and the flatmap shows plausible
+# EPI intensities across the whole cortex. If you run this on a transform
+# of your own and see large dark patches, the surface is sampling outside
+# the brain and the alignment is badly off. A flatmap that looks fine does
+# not prove a good alignment, though: a misalignment of a few millimetres
+# still gives a smooth, plausible-looking map. Check the contours with
+# ``cortex.align.manual(subject, xfmname, inspect_only=True)``, and fix the
+# alignment if needed (see the :ref:`manual alignment <manual-alignment>`
+# section of :doc:`/align`).

@@ -26,12 +26,10 @@ below links to the page that explains it in full.
         :doc:`database`.
 
     fiducial surface
-        The triangular mesh representing the boundary halfway between white
-        and gray matter, reconstructed from a segmented anatomical scan
-        (traditionally via `marching cubes
-        <https://en.wikipedia.org/wiki/Marching_cubes>`_ on the segmentation,
-        though pycortex's current pipeline gets it from FreeSurfer's own
-        surface reconstruction). It's the "ground truth" undistorted
+        The triangular mesh running through the middle of the cortex,
+        halfway between the white matter and pial surfaces (by default
+        their average), reconstructed from a segmented anatomical scan.
+        It's the "ground truth" undistorted
         geometry that every other surface (inflated, flat) is derived from
         and must share a vertex count with. See :doc:`subject_setup`.
 

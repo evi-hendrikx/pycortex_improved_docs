@@ -84,8 +84,8 @@ subject, see
 
 **Phase 3: have fun exploring!**
 
-Once the basics work, the Features section of the sidebar collects
-optional extras and the example gallery. Recently added features include:
+Once the basics work, the Advanced visualization section of the sidebar
+collects optional extras. Recently added features include:
 
 * :doc:`features/camera_views_animations` — jump to standard or saved
   camera views, and build keyframe animations rendered frame by frame.

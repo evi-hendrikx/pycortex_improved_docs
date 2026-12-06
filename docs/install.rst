@@ -8,14 +8,12 @@ Necessities
 
 To install the stable release version of pycortex, do the following::
 
-    # First, install some required dependencies
-    pip install -U setuptools wheel numpy cython
     # Install the latest release of pycortex from pip
     pip install -U pycortex
 
 
 If you wish to install the development version of pycortex, you can install it directly from Github.
-To do so, replace the second install line above with the following::
+To do so, replace the install line above with the following::
 
     # Install development version of pycortex from github
     pip install -U git+https://github.com/gallantlab/pycortex.git
@@ -24,7 +22,7 @@ To do so, replace the second install line above with the following::
 Demo
 ----
 To test if your install went well, you can run the pycortex demo.
-Pycortex is best used with IPython_
+Pycortex is best used with IPython_.
 If you do not already have IPython, you can install it by running::
 
     pip install ipython
@@ -45,7 +43,7 @@ For an explanation of what ``Volume``, ``webshow``, and the ``"fullhead"`` trans
 
 Basic configuration
 -------------------
-On first import, pycortex creates a configuration file in your user directory, which allows you to specify additional options, including the location of the :doc:`filestore <database>` that holds your subjects. In Linux, this user configuration file is located in :file:`~/.config/pycortex/options.cfg`.
+On first import, pycortex creates a configuration file in your user directory, which allows you to specify additional options, including the location of the :doc:`filestore <database>` that holds your subjects. In Linux, this user configuration file is located in :file:`~/.config/pycortex/options.cfg`; on macOS, in :file:`~/Library/Application Support/pycortex/options.cfg`.
 You can check the location of the config file, and of the filestore it
 points to, by running::
 
@@ -60,8 +58,8 @@ If you want to move the filestore, you need to update the config file::
 
 Optional dependencies
 ---------------------
-Pycortex itself is pure Python, but some features call external tools. You
-only need the ones for the features you use:
+``pip`` installs everything pycortex needs to run, but some features call
+external tools. You only need the ones for the features you use:
 
 .. list-table::
    :header-rows: 1

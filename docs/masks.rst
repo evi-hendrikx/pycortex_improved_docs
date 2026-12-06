@@ -19,19 +19,21 @@ Mask types
 
 The simplest mask would take the voxel nearest each surface vertex, but
 pycortex's :term:`pixel-wise sampling` can read voxels that no vertex falls
-in. All mask types are therefore computed from the distance between voxels
-and the surface:
+in. The other mask types are therefore more generous, selecting voxels by
+their distance to the surface or by what a line through the cortex samples:
 
-* ``'nearest'``: only voxels overlapping the fiducial surface itself. The
-  most conservative option.
+* ``'nearest'``: only the voxels the fiducial surface's vertices fall in
+  (the voxels a ``'nearest'`` :doc:`mapper <mapping>` reads). The most
+  conservative option.
 * ``'thin'``: voxels within 2 mm of the fiducial surface.
-* ``'cortical'``: voxels whose centers fall inside the cortical ribbon,
-  between the white matter and pial surfaces (requires both surfaces). This
-  is the most anatomically precise mask, but can be too restrictive:
-  functional data rarely aligns with the anatomy closely enough for every
-  true cortical voxel to fall inside the ribbon.
-* ``'line_nearest'``: any voxel with any part intersecting the cortical
-  ribbon. A more liberal counterpart to ``'cortical'``.
+* ``'line_nearest'``: the voxels sampled along the line from the white
+  matter to the pial surface at each vertex (the voxels a
+  ``'line_nearest'`` mapper reads), i.e. every voxel the cortical ribbon
+  passes through.
+* ``'cortical'``: voxels whose distance to the fiducial surface is at most
+  the local cortical thickness (requires the ``wm`` and ``pia`` surfaces).
+  Since the fiducial surface runs through the middle of the cortex, this is
+  the ribbon plus about half a thickness on either side.
 * ``'thick'``: voxels within 8 mm of the fiducial surface. This is the
   default, because EPI scans are distorted by field inhomogeneity and never
   perfectly co-register with the anatomical scan, so a generous margin makes

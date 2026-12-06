@@ -11,7 +11,7 @@ function find e.g. "the fullhead transform for S1" by name.
 This page documents that layout. If you just want to know *which*
 page to read for a given task, see :ref:`which-page`.
 
-By default, the filestore is in ``INSTALL_DATA/share/pycortex/``; set
+By default, the filestore is in ``INSTALL_DATA/share/pycortex/db``; set
 another location in your ``options.cfg`` file. To find it::
 
     import cortex

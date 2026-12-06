@@ -29,6 +29,8 @@ layers (Inkscape layers, i.e. SVG groups) are:
 * ``cutouts``: regions for :doc:`clipping a flatmap <quickflat>`.
 * ``data``: flatmap images of your data, added with ``cortex.add_roi`` as a
   guide for drawing.
+* ``display``: the same structure as ``rois``, empty by default, for other
+  outlines you want drawn on the flatmap.
 
 Importing a new flatmap deletes ``overlays.svg`` (see :doc:`flattening`),
 since the ROIs are drawn in flatmap coordinates; keep a copy of it before
@@ -89,5 +91,6 @@ the distance from the fiducial surface (1-3 is reasonable). ``'cortical-liberal'
 ``'cortical-conservative'`` are mapper-based and give the fraction of each
 voxel inside the ROI (0-1) unless you pass a ``threshold``.
 ``return_dict=False`` returns a single volume with one integer index per
-ROI instead. See :ref:`sphx_glr_auto_examples_utils_plot_roi_voxel_mask.py`
+ROI instead, negative in the left hemisphere, plus a dict of the indices
+(mapper-based samplers then need a ``threshold``). See :ref:`sphx_glr_auto_examples_utils_plot_roi_voxel_mask.py`
 and :ref:`sphx_glr_auto_examples_utils_plot_roi_voxel_index_volume.py`.

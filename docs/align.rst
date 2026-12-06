@@ -21,7 +21,10 @@ acquisitions or unusual contrast.
 The examples below use subject ``S1``, a new transform named
 ``example-transform``, and a reference image ``ref-image.nii.gz`` from the
 functional run, in any format nibabel reads. This is usually the temporal
-mean image.
+mean image. Both aligners run FreeSurfer tools on the subject, so the
+pycortex subject must also exist under the same name in ``$SUBJECTS_DIR``
+(the bundled ``S1`` doesn't, so these calls are templates for your own
+subject).
 
 Automatic alignment
 -------------------
@@ -70,23 +73,26 @@ directory's path.
 Checking the alignment
 ----------------------
 
-Look at every new alignment before using it. The quickest check is a
-flatmap of the reference image itself, through the new transform::
+Look at every new alignment before using it. Open it in FreeView, with the
+subject's surface contours over the reference image, without changing it::
+
+    cortex.align.manual('S1', 'example-transform', inspect_only=True)
+
+The white matter and pial contours should follow the gray/white boundary
+and the edge of the cortex in the reference image. If they don't, fix the
+alignment with :ref:`manual alignment <manual-alignment>`.
+
+A flatmap of the reference image through the new transform is a quick
+first look, but it only catches gross errors, such as large dark patches
+where the surface samples outside the brain::
 
     vol = cortex.Volume('./ref-image.nii.gz', 'S1', 'example-transform')
     cortex.quickshow(vol, recache=True)
 
-Neighbouring voxels of a real EPI volume have similar intensities, so a good
-alignment shows a smooth gradient across the cortex. A bad one samples the
-reference at the wrong places, and the flatmap looks patchy, with many
-voxels starkly different from their neighbours; fix it with
-:ref:`manual alignment <manual-alignment>`. ``recache=True`` makes the
-flatmap use the current transform after you have re-aligned it under the
-same name (see :doc:`quickflat`).
-
-See :ref:`sphx_glr_auto_examples_quickstart_plot_check_alignment.py` for a
-runnable version of this check on the bundled ``S1`` subject's ``fullhead``
-transform, which shows what a good alignment looks like.
+``recache=True`` makes the flatmap use the current transform after you have
+re-aligned it under the same name (see :doc:`quickflat`). See
+:ref:`sphx_glr_auto_examples_quickstart_plot_check_alignment.py` for this
+flatmap on the bundled ``S1`` subject's ``fullhead`` transform.
 
 ``cortex.align.autotweak('S1', 'example-transform')`` tweaks an existing
 alignment automatically with FSL BBR, but its search range is too big to be

@@ -58,7 +58,8 @@ to plot the timecourse of one voxel. Useful options:
   ``pickerfun``, a function called with the voxel, vertex and hemisphere
   of every point you click.
 * ``make_static`` only: ``anonymize=True`` renames the subject's files for
-  public sharing; ``html_embed`` inlines the scripts into ``index.html``.
+  public sharing; ``html_embed=False`` keeps the scripts as separate files
+  instead of inlining them into ``index.html``.
 
 See :ref:`sphx_glr_auto_examples_webgl_single_dataset.py`,
 :ref:`sphx_glr_auto_examples_webgl_multiple_datasets.py` and

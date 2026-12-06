@@ -38,13 +38,12 @@ xfmname = "fullhead"
 # representations of the same alignment, plus the reference volume they were
 # both computed from. ``xfmtype`` picks which representation you get back:
 #
-# - ``"magnet"`` is the affine in the scanner's physical coordinates, exactly
-#   as it would appear in the reference image's NIfTI header
-#   (``nibabel``'s ``.affine``). This is the space alignment tools work in,
-#   because it's anchored to physical space rather than to any one file's
-#   voxel indexing.
-# - ``"coord"`` is the same alignment, but expressed directly as voxel
-#   *indices* into the reference volume. This is what pycortex actually uses
+# - ``"magnet"`` maps surface coordinates to the functional scan's scanner
+#   coordinates, in millimetres. It's anchored to physical space rather
+#   than to any one file's voxel indexing.
+# - ``"coord"`` is the same alignment followed by the inverse of the
+#   reference image's own affine (``nibabel``'s ``.affine``), so it lands
+#   directly on voxel *indices* of the reference volume. This is what pycortex actually uses
 #   internally to decide "which voxel does this surface point fall into",
 #   since it avoids a physical-coordinate round trip on every lookup -- and
 #   it's the representation masks (below) are defined in.

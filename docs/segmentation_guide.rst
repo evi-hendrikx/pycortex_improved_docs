@@ -103,7 +103,8 @@ surface. Open the subject with ``edit_segmentation`` and, in ``wm.mgz``:
 * add voxels where there is white matter that the outline leaves out.
 
 Save, close FreeView, and regenerate the surfaces with
-``run_freesurfer_recon('Subject', 'wm')``, which takes about 2-4 hours.
+``run_freesurfer_recon('Subject', 'wm')``, which takes about 4 hours (it
+asks you to confirm before it starts).
 Then look over the new surface again: new spikes can appear in unexpected
 places, so expect three or four rounds, and more while you are learning.
 

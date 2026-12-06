@@ -1,12 +1,13 @@
-.. Template for a page in the sidebar's Features section. Not built: it is
-   in exclude_patterns in conf.py. Copy it to features/<name>.rst, fill it
-   in, and delete these comments. Optional sections can be left out.
+.. Template for a page in the sidebar's Advanced visualization section. Not
+   built: it is in exclude_patterns in conf.py. Copy it to
+   features/<name>.rst, fill it in, and delete these comments. Optional
+   sections can be left out.
 
    When adding the page:
 
-   * index.rst: add it to the "Features" toctree with a " (NEW!)" suffix,
-     e.g. ``My feature (NEW!) <features/my_feature>``, above
-     auto_examples/index. Keep NEW! out of the page title.
+   * index.rst: add it to the "Advanced visualization" toctree with a
+     " (NEW!)" suffix, e.g. ``My feature (NEW!) <features/my_feature>``.
+     Keep NEW! out of the page title.
    * overview.rst: add a one-line bullet under "Phase 3: have fun exploring!".
    * The page that owns the area the feature extends (e.g. webgl.rst):
      add a one-line "See :doc:`/features/my_feature`" pointer.
