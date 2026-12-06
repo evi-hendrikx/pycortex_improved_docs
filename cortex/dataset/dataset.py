@@ -25,6 +25,38 @@ class Dataset:
     an .hdf file), a dict (converted to a nested Dataset), or another Dataset
     (merged in).
 
+    Notes
+    -----
+    Datasets deduplicate their data: identical arrays are stored once, keyed by
+    a SHA1 hash of the raw numpy data. This mainly reduces how much data the
+    WebGL viewer transfers between server and client.
+
+    The HDF5 file has the following structure (``/subjects`` only with
+    ``save(..., pack=True)``)::
+
+        /subjects/
+            s1/
+                rois[1]          # single vlen string: the subject's whole overlays.svg, as XML
+                transforms/
+                    xfm1/
+                        xfm[4,4]
+                        masks/
+                            thin[z,y,x]
+                            thick[z,y,x]
+                            __sha1hash[z,y,x]
+                surfaces/
+                    fiducial/    # one group per surface type
+                        lh/
+                            pts[n,3]
+                            polys[m,3]
+                        rh/
+                            pts[n,3]
+                            polys[m,3]
+        /data/
+            hash             # attributes: subject, mask name
+        /views/
+            name1[dataref, desc, cmap, vmin, vmax, state, attrs, xfmname]
+            name2[dataref, desc, cmap, vmin, vmax, state, attrs, xfmname]
     """
     def __init__(self, **kwargs: Union[Dataview, dict, str, tuple, Dataset]) -> None:
         self.h5: Optional[h5py.File] = None

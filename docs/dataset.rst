@@ -134,46 +134,4 @@ To save and load data::
 
     ds = cortex.load("dataset.hdf")
 
-File format
------------
-
-Reference for working with the files directly; you don't need it to save
-and load datasets.
-
-Datasets deduplicate their data: identical arrays are stored once, keyed by
-a SHA1 hash of the raw numpy data. This mainly reduces how much data the
-WebGL viewer transfers between server and client. It is not a foolproof
-method, but given the constraints of visualizing volumetric data, additional
-Numpy attributes do not need to be included in the hash.
-
-The HDF5 file has the following structure (``/subjects`` only with ``pack=True``)::
-
-    /subjects/
-        s1/
-            rois[1]          # single vlen string: the subject's whole overlays.svg, as XML
-            transforms/
-                xfm1/
-                    xfm[4,4]
-                    masks/
-                        thin[z,y,x]
-                        thick[z,y,x]
-                        __sha1hash[z,y,x]
-                xfm2/
-                    xfm[4,4]
-                    masks/
-                        thin[z,y,x]
-            surfaces
-                fiducial
-                    lh
-                        pts[n,3]
-                        polys[m,3]
-                    rh
-                        pts[n,3]
-                        polys[m,3]
-    /data/
-        hash
-            -> subject
-            -> maskname
-    /views
-        name1[dataref, desc, cmap, vmin, vmax, state, attrs, xfmname]
-        name2[dataref, desc, cmap, vmin, vmax, state, attrs, xfmname]
+For the HDF5 layout of the saved file, see :class:`Dataset`.

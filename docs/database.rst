@@ -113,41 +113,18 @@ hemisphere's ``(pts, polys)`` is returned.
 See :doc:`transforms`, :doc:`masks` and :ref:`database-surfinfo` for
 what each of these returns.
 
-The same data can be browsed through attributes, which supports tab
-completion in ipython_::
+The same data can be browsed through attributes, with tab completion in
+ipython_::
 
-    In [1]: cortex.db
-    Out[1]:
-    Pycortex database
-      Subjects:
-       S1
+    cortex.db                                     # lists the subjects
+    cortex.db.S1.surfaces                         # Surfaces: [flat, wm, pia, inflated]
+    left, right = cortex.db.S1.surfaces.inflated.get()
+    cortex.db.S1.transforms.fullhead.coord.xfm    # the 4x4 matrix
+    cortex.db.S1.transforms.fullhead.masks['thick']
 
-    In [2]: cortex.db.S1.surfaces
-    Out[2]: Surfaces: [flat, wm, pia, inflated]
-
-    In [3]: left, right = cortex.db.S1.surfaces.inflated.get()
-
-    In [4]: cortex.db.S1.transforms
-    Out[4]:
-    Available transforms for S1:
-    fullhead
-    retinotopy
-
-    In [5]: cortex.db.S1.transforms.fullhead
-    Out[5]: Types: coord, magnet
-
-    In [6]: cortex.db.S1.transforms.fullhead.coord.xfm   # the 4x4 matrix
-    In [7]: cortex.db.S1.transforms.fullhead.masks['thick']
-
-Attribute access only works for names that are valid Python identifiers,
-so a subject called ``S1-test`` cannot be reached as ``cortex.db.S1-test``.
-Every level also supports item access, which works for any name::
-
-    cortex.db['S1-test'].surfaces['flat'].get()
-    cortex.db['S1-test'].transforms['fullhead']['coord'].xfm
-
-You can also test for a subject with ``'S1-test' in cortex.db`` and iterate
-over the subject names with ``for subject in cortex.db``.
+For names that aren't valid Python identifiers, use item access, e.g.
+``cortex.db['S1-test'].surfaces['flat'].get()``. ``'S1' in cortex.db`` and
+``for subject in cortex.db`` work too.
 
 
 Anatomical scans
@@ -204,15 +181,6 @@ See :doc:`importing_other_software` for adding surfaces and
 :doc:`flattening` for making the flat one.
 
 
-.. _database-transforms:
-
-Transforms
-----------
-
-``transforms/`` holds one subdirectory per transform; see
-:doc:`transforms`.
-
-
 .. _database-surfinfo:
 
 Surface info
@@ -228,24 +196,18 @@ hold one value per vertex. Maps computed from the flatmap are deleted when
 a new flatmap is imported, and regenerated when next needed.
 
 
-Views
------
-
-``views/`` holds saved WebGL camera views, one JSON file per name. See
-:doc:`webgl` for saving and restoring them, and
-:doc:`features/camera_views_animations` for the default views and
-animations.
-
-
+.. _database-transforms:
 .. _database-overlays:
 
-``overlays.svg``
-----------------
+Other directories and files
+---------------------------
 
-``overlays.svg`` holds the subject's ROIs and sulci, drawn on the flatmap;
-see :doc:`rois` for its layers and how to edit it. Older subjects may have
-a ``rois.svg`` instead, which is converted to ``overlays.svg`` on first
-use.
+* ``transforms/``: one subdirectory per transform; see :doc:`transforms`.
+* ``views/``: saved WebGL camera views, one JSON file per name; see
+  :doc:`features/camera_views_animations`.
+* ``overlays.svg``: the subject's ROIs and sulci, drawn on the flatmap; see
+  :doc:`rois`. Older subjects may have a ``rois.svg`` instead, which is
+  converted to ``overlays.svg`` on first use.
 
 
 .. _ipython: http://ipython.org/

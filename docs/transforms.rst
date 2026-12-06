@@ -9,8 +9,7 @@ Each transform belongs to one subject and has a name, unique for that
 subject (e.g. ``fullhead``). Compute one with :doc:`align`, or save one
 from your own pipeline (see :ref:`adding-transforms`).
 
-Two representations of the same transform are stored, and they answer two
-different questions:
+Two representations of the same transform are stored:
 
 * **magnet** maps fiducial surface coordinates to the functional scan's
   scanner ("magnet isocenter") coordinates, in millimetres. It doesn't
@@ -19,22 +18,14 @@ different questions:
   both scans already share scanner coordinates).
 * **coord** is the same transform followed by the inverse of the reference
   image's own affine (``nibabel``'s ``affine``), so it lands directly on
-  voxel *indices* of the :term:`reference image`. Pycortex can then look up "which
-  voxel does this surface point fall into" without going through a
-  physical-coordinate round trip for every lookup. This is the
-  representation used for :doc:`mask <masks>` generation,
-  :doc:`mappers <mapping>`, and other operations that need fast index
-  lookups.
+  voxel *indices* of the :term:`reference image`. Pycortex uses it to look
+  up which voxel a surface point falls in, for :doc:`masks <masks>`,
+  :doc:`mappers <mapping>` and flatmaps.
 
-Both are stored together in the transform's ``matrices.xfm`` precisely so that neither
-has to be recomputed from the other at lookup time: ``cortex.db.save_xfm``
-derives whichever of the two you didn't supply from the reference image's
-own affine, so going through pycortex's own save/load path keeps them
-consistent automatically. The risk is only if you hand-edit the stored
-``matrices.xfm`` JSON directly instead of going through ``save_xfm`` —
-then it's possible to leave **coord** and **magnet** describing two
-different alignments, which would silently misalign masks, flatmaps, and
-the viewer for that transform without any error being raised.
+``cortex.db.save_xfm`` derives one from the other, so they always agree as
+long as you save transforms through pycortex. Editing ``matrices.xfm`` by
+hand can leave them describing two different alignments, which silently
+misaligns masks, flatmaps and the viewer.
 
 Each transform lives in its own directory in the :doc:`filestore <database>`,
 ``{subject}/transforms/{name}/``:
@@ -49,7 +40,8 @@ Each transform lives in its own directory in the :doc:`filestore <database>`,
   transform. ``save_xfm`` refuses to change a transform that already has
   masks, since they were computed from the old alignment.
 
-For a runnable example that loads a transform's ``magnet`` affine and reference image, then uses the derived ``coord``-space mask to build a :class:`cortex.Volume`, see :ref:`sphx_glr_auto_examples_quickstart_plot_mask_and_transform.py`.
+See :ref:`sphx_glr_auto_examples_quickstart_plot_mask_and_transform.py` for
+a runnable example with a transform, its reference image and a mask.
 
 
 Accessing transforms
