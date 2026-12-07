@@ -194,7 +194,8 @@ def write_gii(filename, object pts, object polys):
     import nibabel
     from nibabel import gifti
     pts_darray = gifti.GiftiDataArray(pts.astype(np.float32), "pointset")
-    polys_darray = gifti.GiftiDataArray(polys, "triangle")
+    # GIFTI only supports int32 for integer arrays, so cast int64/uint32 polys.
+    polys_darray = gifti.GiftiDataArray(polys.astype(np.int32), "triangle")
     gii = gifti.GiftiImage(darrays=[pts_darray, polys_darray])
     nibabel.save(gii, filename)
 
