@@ -42,7 +42,10 @@ data already has one value per surface vertex.
      - :class:`VolumeRGB`
      - :class:`VertexRGB`
 
-:class:`Volume` and :class:`Vertex` hold a single map or a time series.
+:class:`Volume` and :class:`Vertex` hold a single map or a time series, with
+time as the first axis: ``(t, z, y, x)``, or ``(t, v)`` for
+:ref:`masked data <masked-data>`, for a :class:`Volume`, and
+``(t, vertices)`` for a :class:`Vertex`.
 All dataviews take these additional kwargs:
 
     * **cmap**: colormap name; see :doc:`colormaps`.

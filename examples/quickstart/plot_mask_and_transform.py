@@ -5,8 +5,8 @@ From voxels to a Volume: masks and xfms
 =======================================
 
 If you are coming from standard fMRI analysis, ``cortex.Volume`` can feel
-like a black box: you hand it a *1D* array of numbers and a subject/transform
-name, and a cortical surface pops out. This example opens that box up by
+like a black box: you hand it an array (a whole volume, or only the voxels
+in a mask) and a subject/transform name, and a cortical surface pops out. This example opens that box up by
 walking through the two pieces that make it possible -- the **transform**
 (:doc:`/transforms`) and the **mask** (:doc:`/masks`) -- using the
 same functional volume the transform itself was aligned to as a reference,
@@ -34,25 +34,10 @@ xfmname = "fullhead"
 ###############################################################################
 # 1. The transform
 # -----------------
-# A transform record does not contain "a" matrix, it contains *two*
-# representations of the same alignment, plus the reference volume they were
-# both computed from. ``xfmtype`` picks which representation you get back:
-#
-# - ``"magnet"`` maps surface coordinates to the functional scan's scanner
-#   coordinates, in millimetres. It's anchored to physical space rather
-#   than to any one file's voxel indexing.
-# - ``"coord"`` is the same alignment followed by the inverse of the
-#   reference image's own affine (``nibabel``'s ``.affine``), so it lands
-#   directly on voxel *indices* of the reference volume. This is what pycortex actually uses
-#   internally to decide "which voxel does this surface point fall into",
-#   since it avoids a physical-coordinate round trip on every lookup -- and
-#   it's the representation masks (below) are defined in.
-#
-# Both are derived from each other via the reference image's own affine when
-# the transform is first saved (see ``cortex.db.save_xfm``), so which one you
-# ask for should depend on what you're about to do with it: hand it to an
-# alignment/plotting tool that expects physical coordinates ("magnet"), or
-# index directly into the functional volume ("coord").
+# A transform stores the alignment in two forms, ``"magnet"`` (to the
+# functional scan's scanner millimetres) and ``"coord"`` (to its voxel
+# indices), plus the reference volume it was computed from; ``xfmtype``
+# picks the form. See :doc:`/transforms` for the difference.
 xfm = cortex.db.get_xfm(subject, xfmname, xfmtype="magnet")
 
 print("magnet-space affine (fiducial -> scanner coordinates of the epi):")
@@ -118,8 +103,8 @@ plt.show()
 ###############################################################################
 # 4. From masked voxels to a cortex.Volume
 # -------------------------------------------
-# This is the step the mask actually exists for: pycortex's ``Volume`` object
-# accepts data as a flat 1D array with exactly one value per ``True`` voxel
+# This is the step the mask actually exists for: besides whole volumes,
+# pycortex's ``Volume`` object accepts data as a flat 1D array with exactly one value per ``True`` voxel
 # in a mask, and stitches it back into 3D using the mask before mapping it
 # onto the cortical surface for display. So a real analysis pipeline would
 # put its statistic (betas, r2, t-values, ...) in this same 1D shape, one
