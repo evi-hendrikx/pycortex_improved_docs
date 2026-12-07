@@ -5,11 +5,11 @@ Start here: what pycortex is for and how data flows through it.
 To find the right page for whatever you're trying to do, see
 :ref:`which-page`. If a term below is unfamiliar, check the :doc:`glossary <glossary>`.
 
-The end goal: an interactive viewer, that can switch from folded, to inflated and flat surfaces
-and that can display your data, ROIs and other anatomical data. Two
-independent values per vertex can be shown separately with a 1D
-colormap, or combined into one flatmap with a 2D colormap (see
-:doc:`colormaps`) (example below).
+The end goal is an interactive viewer that switches between the folded,
+inflated and flat surfaces and displays your data, ROIs and other
+anatomical information on them. In the example below, two independent
+values per vertex are shown separately, each with a 1D colormap, and then
+combined into one flatmap with a 2D colormap (see :doc:`colormaps`).
 
 .. image:: flatmap_comparison.gif
    :width: 90%
@@ -26,8 +26,9 @@ at once throw away exactly the location information you need to say
 where on the cortex something happened. Rendering the data on a 3D surface mesh helps, 
 but the usual approach can blur or misplace detail wherever the mesh's vertices happen 
 to be sparse.
-Pycortex instead uses **pixel-wise sampling** for a visibly crisper, more
-faithful image.
+Pycortex instead uses **pixel-wise sampling**: it samples the volume for
+every pixel of the image rather than only at the mesh's vertices, for a
+visibly crisper, more faithful image.
 
 Morphing live between the folded, inflated and flattened views of the
 same surface lets you see the whole cortex at once while keeping track of

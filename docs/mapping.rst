@@ -36,8 +36,8 @@ the volume is interpolated there (``nearest``, ``trilinear`` or
 * **Line** (``'line_nearest'``, ``'line_trilinear'``, ``'line_lanczos'``):
   the average of ``npts`` points (default 64) on the line from the vertex
   on the white matter surface to the same vertex on the pial surface. This
-  uses the whole thickness of the cortex, like the flatmaps do, and is a
-  good default.
+  uses the whole thickness of the cortex, like the flatmaps do, and is
+  often a better choice than the default.
 * **Patch** (``'const_patch_nn'``, ``'const_patch_trilin'``,
   ``'const_patch_lanczos'``): the average over random points on the
   triangles around the vertex.
