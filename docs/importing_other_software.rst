@@ -35,18 +35,9 @@ the software you used to build the surfaces.
 FreeSurfer
 ----------
 
-To build and edit the surfaces with FreeSurfer first, see
-:doc:`segmentation_guide`. For the transform, compute one with
-:doc:`align` or convert an existing ``register.dat`` (see
-:ref:`import-transforms`).
-
-.. _database-freesurfer-import:
-
-Importing a subject
-~~~~~~~~~~~~~~~~~~~
-
-The usual way to create a subject in the pycortex filestore is to import one that has
-already been segmented with FreeSurfer_::
+**Surfaces.** To build and edit the surfaces with FreeSurfer first, see
+:doc:`segmentation_guide`. To import a subject that has already been
+segmented with FreeSurfer_ into the pycortex filestore::
 
     import cortex
     cortex.freesurfer.import_subj(freesurfer_subject, pycortex_subject=None,
@@ -54,31 +45,27 @@ already been segmented with FreeSurfer_::
                                   whitematter_surf='smoothwm',
                                   autoflatten=True)
 
-This reads from the FreeSurfer subject directory,
-``$SUBJECTS_DIR/{freesurfer_subject}/``, and writes into the pycortex filestore entry
-for the subject, ``{filestore}/{pycortex_subject}/``. Only the files described in
-:ref:`database-freesurfer-imported-files` are copied over. Note that ``import_subj``
-overwrites any pre-existing pycortex subject of the same name, including all blender
-cuts, masks and transforms, and deletes all cached files for that subject.
+``import_subj`` reads from the FreeSurfer subject directory,
+``$SUBJECTS_DIR/{freesurfer_subject}/``, and writes into the pycortex
+filestore entry for the subject, ``{filestore}/{pycortex_subject}/``. It
+overwrites any pre-existing pycortex subject of the same name, including all
+blender cuts, masks and transforms, and deletes all cached files for that
+subject. With ``autoflatten=True`` (the default), it also cuts and flattens
+the surfaces; see :doc:`flattening`.
 
-With ``autoflatten=True`` (the default), ``import_subj`` also cuts and
-flattens the surfaces; see :doc:`flattening`.
+It copies the T1, ``aseg`` and ``wm`` volumes, the white
+matter, pial and inflated surfaces, and the curvature, sulcal depth and
+thickness; :func:`cortex.freesurfer.import_subj` lists the exact files.
+Labels and annotations are not imported; see ``cortex.freesurfer.get_label``.
+The surfaces are stored in scanner coordinates (``mris_convert
+--to-scanner``), not FreeSurfer's TKR coordinates, so they look misaligned
+with the anatomy in ``freeview``. This is expected: they are only meant for
+pycortex. The ``wm`` surface is ``smoothwm`` by default, which is smoothed;
+pass ``whitematter_surf='white'`` for the unsmoothed one.
 
-.. _database-freesurfer-imported-files:
-
-What gets imported
-~~~~~~~~~~~~~~~~~~
-
-``import_subj`` copies the T1, ``aseg`` and ``wm`` volumes, the white matter,
-pial and inflated surfaces, and the curvature, sulcal depth and thickness;
-:func:`cortex.freesurfer.import_subj` lists the exact files. Labels and
-annotations are not imported; see ``cortex.freesurfer.get_label``.
-
-* Surfaces are stored in scanner coordinates (``mris_convert --to-scanner``),
-  not FreeSurfer's TKR coordinates, so they look misaligned with the anatomy
-  in ``freeview``. This is expected: they are only meant for pycortex.
-* The ``wm`` surface is ``smoothwm`` by default, which is smoothed; pass
-  ``whitematter_surf='white'`` for the unsmoothed one.
+**Transform.** ``import_subj`` creates no transform. Compute one for each
+functional scan with :doc:`align`, or convert an existing ``register.dat`` /
+``bbregister`` output (see :ref:`import-transforms`).
 
 .. _FreeSurfer: http://surfer.nmr.mgh.harvard.edu/
 
@@ -98,30 +85,27 @@ simplest route is to import its FreeSurfer subject directory (see
         freesurfer_subject_dir="/path/to/derivatives/sourcedata/freesurfer",
     )
 
-Keep the FreeSurfer subject name, and set ``$SUBJECTS_DIR`` to that same
-folder before :doc:`aligning <align>`: the aligners look the subject up
-there under its pycortex name.
+Keep the FreeSurfer subject name, and set
+``$SUBJECTS_DIR`` to that same folder before :doc:`aligning <align>`: the
+aligners look the subject up there under its pycortex name.
 
-``cortex.fmriprep.import_subj`` copies fMRIPrep's own GIFTI surfaces,
-``T1w`` and ``aseg`` instead. It only reads the legacy output layout
-(``<source_dir>/fmriprep/sub-<label>/anat`` and
+``cortex.fmriprep.import_subj`` copies
+fMRIPrep's own GIFTI surfaces, ``T1w`` and ``aseg`` instead. It only reads
+the legacy output layout (``<source_dir>/fmriprep/sub-<label>/anat`` and
 ``<source_dir>/freesurfer/sub-<label>``, the default before fMRIPrep 21.0),
 expects ``smoothwm`` and ``inflated`` surfaces, which current fMRIPrep no
 longer writes, and does not create flat surfaces. See
 :ref:`sphx_glr_auto_examples_import_surface_import_fmriprep.py`.
 
-**Transform.**
-
-* BOLD in ``T1w`` space (``--output-spaces T1w``): the BOLD and the surfaces
-  already share scanner coordinates, so the transform is the identity
-  matrix (see :ref:`shared-world-space`). This holds if fMRIPrep's
-  ``from-fsnative_to-T1w`` transform in ``anat/`` is the identity, i.e.
-  FreeSurfer's ``T1.mgz`` lines up exactly with fMRIPrep's ``T1w``; check
-  that file first.
-* BOLD in native space: fMRIPrep stores the BOLD-to-T1w registration as an
-  ITK transform, which pycortex does not read. Either request ``T1w``
-  outputs, or compute a transform from the native ``boldref`` with
-  :doc:`align`.
+**Transform.** This depends on the space of the BOLD outputs. BOLD in
+``T1w`` space (``--output-spaces T1w``) already shares scanner coordinates
+with the surfaces, so the transform is the :ref:`identity matrix
+<shared-world-space>`. This holds if fMRIPrep's ``from-fsnative_to-T1w``
+transform in ``anat/`` is the identity, i.e. FreeSurfer's ``T1.mgz`` lines
+up exactly with fMRIPrep's ``T1w``; check that file first. For BOLD in
+native space, fMRIPrep stores the BOLD-to-T1w registration as an ITK
+transform, which pycortex does not read. Either request ``T1w`` outputs, or
+compute a transform from the native ``boldref`` with :doc:`align`.
 
 
 .. _import-hcp:
@@ -129,26 +113,25 @@ longer writes, and does not create flat surfaces. See
 HCP (CIFTI, fs_LR 32k)
 ----------------------
 
-``cortex.hcp`` handles data on the HCP ``fs_LR`` 32k mesh without
-Connectome Workbench. Download the ``32k_fs_LR`` template subject once, then
-plot fs_LR data on it like any other vertex data::
+**Surfaces.** ``cortex.hcp`` handles data on the HCP ``fs_LR`` 32k mesh
+without Connectome Workbench. Download the ``32k_fs_LR`` template subject
+once, then plot fs_LR data on it like any other vertex data::
 
     import cortex
     import cortex.hcp
-    import nibabel as nib
 
     cortex.hcp.download_fs_lr()
-    img = nib.load("data.dscalar.nii")
-    lh_idx, rh_idx = cortex.hcp.get_cifti_vertex_indices(img)
-    cortical = img.get_fdata()[0][:len(lh_idx) + len(rh_idx)]  # drop subcortical grayordinates
-    data = cortex.hcp.cifti_to_surface(cortical, lh_idx, rh_idx)  # 64984 vertices
+    data = cortex.hcp.cifti_to_surface("data.dscalar.nii")  # 64984 vertices
     cortex.quickshow(cortex.Vertex(data, "32k_fs_LR"))
 
-CIFTI files only store cortical vertices outside the medial wall;
-``cifti_to_surface`` fills the full surface, with NaN on the medial wall. To resample to fsaverage
+**Data.** CIFTI files only store cortical vertices outside the medial wall;
+``cifti_to_surface`` drops any subcortical grayordinates and fills the full
+surface, with NaN on the medial wall. To resample to fsaverage
 instead, ``cortex.hcp.to_fsaverage("data.dscalar.nii")`` reads the CIFTI and
 projects it in one step. See
 :ref:`sphx_glr_auto_examples_hcp_plot_hcp_fs_lr.py`.
+
+**Transform.** None is needed: the data is already on the surface.
 
 
 .. _import-fsaverage:
@@ -156,16 +139,19 @@ projects it in one step. See
 Data on fsaverage
 -----------------
 
-Many pipelines (fMRIPrep's ``fsaverage`` output spaces, group analyses) put
-data on FreeSurfer's template surface. Download the template subject once
-and plot the data directly, no transform needed::
+**Surfaces.** Many pipelines (fMRIPrep's ``fsaverage`` output spaces, group
+analyses) put data on FreeSurfer's template surface. Download the template
+subject once and plot the data directly::
 
     cortex.download_subject("fsaverage")
     cortex.quickshow(cortex.Vertex(data, "fsaverage"))
 
-Data on the lower-resolution ``fsaverage5`` or ``fsaverage6`` meshes must be
-upsampled first with ``cortex.freesurfer.upsample_to_fsaverage``. See
+**Data.** Data on the lower-resolution ``fsaverage5`` or ``fsaverage6``
+meshes must be upsampled first with
+``cortex.freesurfer.upsample_to_fsaverage``. See
 :ref:`sphx_glr_auto_examples_fsaverage_upsample_to_fsaverage.py`.
+
+**Transform.** None is needed: the data is already on the surface.
 
 
 .. _import-gifti:
@@ -173,9 +159,9 @@ upsampled first with ``cortex.freesurfer.upsample_to_fsaverage``. See
 Surfaces from any other tool
 ----------------------------
 
-pycortex doesn't check where surfaces came from. Any tool that produces
-white-matter and pial meshes with matching vertices works: create the
-subject and write each surface into it as GIFTI::
+**Surfaces.** pycortex doesn't check where surfaces came from. Any tool that
+produces white-matter and pial meshes with matching vertices works: create
+the subject and write each surface into it as GIFTI::
 
     import cortex
     import numpy as np
@@ -189,10 +175,15 @@ subject and write each surface into it as GIFTI::
     # repeat for "pia" and, for the WebGL viewer, "inflated"
     cortex.db.reload_subjects()
 
-* Coordinates must be scanner (world) coordinates in millimetres, matching
-  the anatomical volume, not a tool's internal space.
-* Flatmaps need a ``flat`` surface; see :doc:`flattening`.
-* Copy the anatomical to ``anatomicals/raw.nii.gz``.
+The coordinates must be scanner (world) coordinates in millimetres,
+matching the anatomical volume, not a tool's internal space.
+
+Copy the anatomical to
+``anatomicals/raw.nii.gz``. Flatmaps also need a ``flat`` surface; see
+:doc:`flattening`.
+
+**Transform.** Convert the matrix from your registration software (see
+:ref:`import-transforms`), or compute a new one with :doc:`align`.
 
 
 .. _import-afni:
@@ -200,20 +191,21 @@ subject and write each surface into it as GIFTI::
 AFNI / SUMA
 -----------
 
-* **Surfaces**: SUMA builds on FreeSurfer surfaces (``@SUMA_Make_Spec_FS``),
-  so import that FreeSurfer subject directory with
-  ``cortex.freesurfer.import_subj``.
+**Surfaces.** SUMA builds on FreeSurfer surfaces (``@SUMA_Make_Spec_FS``),
+so import that FreeSurfer subject directory as described in
+:ref:`import-freesurfer`.
 
 .. # TODO what if SUMA without FreeSurfer
 
-* **Volume data**: ``nibabel`` reads BRIK/HEAD directly; pass the array to
-  :class:`cortex.Volume` as usual.
-* **Transform**: ``3dAllineate -1Dmatrix_save`` writes a matrix from the
-  ``-base`` to the ``-source`` dataset, in AFNI's DICOM (LPS) coordinates.
-  Run it with the anatomical as base and the functional as source, so the
-  matrix goes from anatomy to function like a ``magnet`` transform, then
-  flip it to RAS before saving it (see :ref:`import-transforms`). Or compute
-  a new one with :doc:`align`.
+**Data.** ``nibabel`` reads BRIK/HEAD directly; pass the array to
+:class:`cortex.Volume` as usual.
+
+**Transform.** ``3dAllineate -1Dmatrix_save`` writes a matrix from the
+``-base`` to the ``-source`` dataset, in AFNI's DICOM (LPS) coordinates.
+Run it with the anatomical as base and the functional as source, so the
+matrix goes from anatomy to function like a ``magnet`` transform, then flip
+it to RAS before saving it (see :ref:`import-transforms`). Or compute a new
+one with :doc:`align`.
 
 
 .. _import-brainvoyager:
@@ -221,18 +213,19 @@ AFNI / SUMA
 BrainVoyager
 ------------
 
-* **Surfaces**: read ``.srf`` meshes with `bvbabel
-  <https://github.com/ofgulban/bvbabel>`_, convert the vertices from
-  BrainVoyager's internal coordinates to scanner coordinates, then write
-  them as described in :ref:`import-gifti`::
+**Surfaces.** Read ``.srf`` meshes with `bvbabel
+<https://github.com/ofgulban/bvbabel>`_, convert the vertices from
+BrainVoyager's internal coordinates to scanner coordinates, then write them
+as described in :ref:`import-gifti`::
 
-      import bvbabel
-      header, mesh = bvbabel.srf.read_srf("sub01_LH_WM.srf")
-      pts, polys = mesh["vertices"], mesh["faces"]
+    import bvbabel
+    header, mesh = bvbabel.srf.read_srf("sub01_LH_WM.srf")
+    pts, polys = mesh["vertices"], mesh["faces"]
 
-* **Volume data**: ``bvbabel`` also reads VMR/VTC files.
-* **Transform**: convert the ``.trf`` matrix to a 4x4 RAS affine (see
-  :ref:`import-transforms`), or compute a new one with :doc:`align`.
+**Data.** ``bvbabel`` also reads VMR/VTC files.
+
+**Transform.** Convert the ``.trf`` matrix to a 4x4 RAS affine (see
+:ref:`import-transforms`), or compute a new one with :doc:`align`.
 
 
 .. _import-transforms:
@@ -245,38 +238,33 @@ Any 4x4 affine can be saved with ``cortex.db.save_xfm``::
     import cortex
     cortex.db.save_xfm(subject, xfmname, xfm, xfmtype='magnet', reference='path_to_functional.nii')
 
-``xfmtype`` says whether ``xfm`` is in ``'magnet'`` or ``'coord'`` space
-(see :doc:`transforms`). ``reference`` is required when creating a new
-transform.
+``xfmtype`` says whether ``xfm`` is in
+``'magnet'`` or ``'coord'`` space (see :doc:`transforms`). ``reference`` is
+required when creating a new transform.
 
-pycortex converts two formats for you:
-
-* FSL FLIRT: :meth:`cortex.xfm.Transform.from_fsl`
-* FreeSurfer ``register.dat`` / ``bbregister``:
-  :meth:`cortex.xfm.Transform.from_freesurfer`
-
-Both return a ``coord`` transform::
+pycortex converts FSL FLIRT matrices
+(:meth:`cortex.xfm.Transform.from_fsl`) and FreeSurfer ``register.dat`` /
+``bbregister`` files (:meth:`cortex.xfm.Transform.from_freesurfer`) for
+you. Both return a ``coord`` transform::
 
     xfm = cortex.xfm.Transform.from_fsl('func2anat.mat', 'func.nii.gz', 'anat.nii.gz')
     xfm.save(subject, xfmname, 'coord')
 
-``cortex.mni`` computes and applies transforms to MNI space with FSL
-(``compute_mni_transform``, ``transform_to_mni``).
-
+``cortex.mni`` computes and applies transforms to MNI space with
+FSL (``compute_mni_transform``, ``transform_to_mni``).
 
 .. _shared-world-space:
 
-Functional data already in anatomical space
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-If your pipeline left the functional data in the same scanner coordinates
-as the anatomical (fMRIPrep ``T1w`` outputs, SPM *Coregister: Estimate*,
-which rewrites the functional header), the ``magnet`` transform is the
-identity. Save it with the functional image as reference::
+If your pipeline left the
+functional data in the same scanner coordinates as the anatomical (fMRIPrep
+``T1w`` outputs, SPM *Coregister: Estimate*, which rewrites the functional
+header), the ``magnet`` transform is the identity. Save it with the
+functional image as reference::
 
     import numpy as np
     cortex.db.save_xfm("sub01", "T1w", np.eye(4), xfmtype="magnet",
                        reference="sub-01_task-x_space-T1w_boldref.nii.gz")
 
-The built-in ``"identity"`` transform is different: it is for data on the
-anatomical's own voxel grid (``anatomicals/raw.nii.gz``).
+The built-in ``"identity"`` transform is different:
+it is for data on the anatomical's own voxel grid
+(``anatomicals/raw.nii.gz``).

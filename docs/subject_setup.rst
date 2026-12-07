@@ -23,7 +23,7 @@ flatmap; step 4 is optional.
 
 FreeSurfer automatically finds the white matter and gray matter in the anatomical scan and builds the surfaces. It is good but not perfect, so you will need to check its results and correct the surfaces. See :doc:`segmentation_guide`.
 
-Once the segmentation is done, import the subject into pycortex with ``cortex.freesurfer.import_subj``. See :ref:`database-freesurfer-import`. 
+Once the segmentation is done, import the subject into pycortex with ``cortex.freesurfer.import_subj``. See :ref:`import-freesurfer`. 
 Currently, by default this also does step 3 for you: it cuts and flattens the surfaces with autoflatten (if installed; see :doc:`flattening`), which takes 15-30 minutes. Pass ``autoflatten=False`` to skip it and flatten later or by hand.
 
 

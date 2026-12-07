@@ -188,7 +188,7 @@ Surface info
 
 ``surface-info/`` holds per-vertex measures of the surfaces, one ``.npz``
 file each: curvature, sulcal depth and thickness (imported from FreeSurfer,
-see :ref:`database-freesurfer-imported-files`), and maps pycortex computes on
+see :ref:`import-freesurfer`), and maps pycortex computes on
 demand, such as flatmap distortion and Tissot's indicatrix. Load them with
 ``cortex.db.get_surfinfo(subject, type)``, which returns a
 :class:`cortex.Vertex`, or the ``.npz`` file itself for the few that don't

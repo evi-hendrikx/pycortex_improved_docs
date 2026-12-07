@@ -37,7 +37,7 @@ installed with the ``autoflatten`` extra::
     pip install "pycortex[autoflatten]"
 
 ``import_subj`` runs it at the end of the import (see
-:ref:`database-freesurfer-import`). If autoflatten_ is not installed,
+:ref:`import-freesurfer`). If autoflatten_ is not installed,
 ``import_subj`` warns and skips this step. Flattening takes a while,
 typically 15-30 minutes for both hemispheres, so you may want to skip it
 and flatten the surfaces later (or by hand)::

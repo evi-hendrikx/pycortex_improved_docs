@@ -147,5 +147,5 @@ The FreeSurfer subject is now ready. Import it into the pycortex
     cortex.freesurfer.import_subj('Subject')
 
 This copies the surfaces and anatomicals and, by default, flattens the
-surfaces automatically; see :ref:`database-freesurfer-import` and
+surfaces automatically; see :ref:`import-freesurfer` and
 :doc:`flattening`. The next step of :doc:`subject_setup` is :doc:`align`.
