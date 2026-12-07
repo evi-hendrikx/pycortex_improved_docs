@@ -17,8 +17,55 @@ into a movie. Views are stored in the subject's ``views`` directory; see
          turns to look from above, flattens, and returns.
 
 
+Using it
+~~~~~~~~
+
+Open a viewer, e.g. ``cortex.webshow(cortex.Volume.random("S1", "fullhead"))``,
+and click a view under **camera > views** to jump to it. Every subject has
+the views listed under `Default views`_.
+
+Saving views
+^^^^^^^^^^^^
+
+Every view stored for the subject(s) a viewer displays appears as a button
+under **camera > views**, also in static viewers made with
+``cortex.webgl.make_static``.
+
+The **save view** button in the same menu captures the current view under
+a name you choose. It stays in the browser until you write it to the
+filestore from Python::
+
+    new_views = viewer.retrieve_new_views()   # {name: view parameters}
+    viewer.save_new_views()                   # write them to the views directory
+
+``save_new_views`` takes ``subject`` (default: the first subject displayed),
+``names`` to save only some views, and ``is_overwrite=True`` to replace
+views of the same name.
+
+Animations
+^^^^^^^^^^
+
+The **create animation** button opens the animation panel:
+
+1. Set the current frame with the slider (frames that already hold a
+   keyframe are marked with a yellow dot).
+2. Pose the brain and press **add keyframe**. Repeat for the next pose; the
+   frames in between are interpolated (see `Smoothing`_).
+3. **play animation** previews the result at the chosen frame rate.
+4. **render animation** builds the movie in the browser and downloads it,
+   like **Save image**, to the computer running the browser (see
+   `Rendering`_). This also works in static viewers.
+
+To render from Python instead, with the same smoothing options::
+
+    viewer.make_movie_views(animation, interpolation="Bezier")
+
+
+Options
+~~~~~~~
+
 Default views
-~~~~~~~~~~~~~
+^^^^^^^^^^^^^
 
 Every subject has these views under **camera > views**, even before you
 save any:
@@ -46,50 +93,16 @@ name; it replaces the default for that subject only::
 
     viewer.save_view(subject, "dorsal", is_overwrite=True)
 
-
-Saving views
-~~~~~~~~~~~~
-
-Every view stored for the subject(s) a viewer displays appears as a button
-under **camera > views**, also in static viewers made with
-``cortex.webgl.make_static``.
-
-The **save view** button in the same menu captures the current view under
-a name you choose. It stays in the browser until you write it to the
-filestore from Python::
-
-    new_views = viewer.retrieve_new_views()   # {name: view parameters}
-    viewer.save_new_views()                   # write them to the views directory
-
-``save_new_views`` takes ``subject`` (default: the first subject displayed),
-``names`` to save only some views, and ``is_overwrite=True`` to replace
-views of the same name.
-
-
-Animations
-~~~~~~~~~~
-
-The **create animation** button opens the animation panel:
-
-1. Set the current frame with the slider (frames that already hold a
-   keyframe are marked with a yellow dot).
-2. Pose the brain and press **add keyframe**. Repeat for the next pose; the
-   frames in between are interpolated.
-3. **play animation** previews the result at the chosen frame rate.
-4. **render animation** builds the movie in the browser and downloads it,
-   like **Save image**, to the computer running the browser. This also
-   works in static viewers.
-
 Smoothing
 ^^^^^^^^^
 
-The **smoothing** dropdown sets how the motion runs through each keyframe.
-Each keyframe has its own setting, covering both how the animation arrives
-at it and how it leaves; the dropdown shows the setting of the keyframe
-under the playhead.
+The **smoothing** dropdown in the animation panel sets how the motion runs
+through each keyframe. Each keyframe has its own setting, covering both how
+the animation arrives at it and how it leaves; the dropdown shows the
+setting of the keyframe under the playhead.
 
 =========================  ====================================================
-Option                     Behaviour
+Option                     Effect
 =========================  ====================================================
 bezier (smooth)            Default. Velocity carries smoothly through the
                            keyframe and the brain never swings past the pose
@@ -114,18 +127,20 @@ where you put it.
 Rendering
 ^^^^^^^^^
 
-Choose the format in the render form:
+All are in the render form.
 
-* **PNG frames (.zip)**: one lossless PNG per frame, transparent outside the
-  brain. Use these when frames must match a flatmap from
-  ``cortex.quickflat.make_png``, and tick **match quickflat size** so flat
-  keyframes are framed the same way.
-* **MP4 video**: H.264, lossy, on a black background. Only available when
-  the viewer is opened on ``localhost`` or over ``https``.
-
-To render from Python instead, with the same smoothing options::
-
-    viewer.make_movie_views(animation, interpolation="Bezier")
+=========================  ====================================================
+Option                     Effect
+=========================  ====================================================
+PNG frames (.zip)          One lossless PNG per frame, transparent outside the
+                           brain. Use these when frames must match a flatmap
+                           from ``cortex.quickflat.make_png``.
+match quickflat size       Frames flat keyframes the way
+                           ``cortex.quickflat.make_png`` does.
+MP4 video                  H.264, lossy, on a black background. Only
+                           available when the viewer is opened on
+                           ``localhost`` or over ``https``.
+=========================  ====================================================
 
 
 See also

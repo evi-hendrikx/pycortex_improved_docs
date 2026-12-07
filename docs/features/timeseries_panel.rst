@@ -36,12 +36,22 @@ The viewer can show a 3D map, such as model performance, while the panel
 plots timecourses from the 4D datasets next to it: the **movie** folder
 appears as soon as any dataview in the viewer has a time axis.
 
+RGB data
+^^^^^^^^
 
-Controls
-~~~~~~~~
+For a ``VolumeRGB`` or ``VertexRGB`` the panel plots the red, green and
+blue channels as separate traces, each with its own checkbox and color,
+above a strip showing the blended color painted on the brain at each
+timepoint.
+
+
+Options
+~~~~~~~
+
+All are in the panel.
 
 =========================  ====================================================
-Control                    Effect
+Option                     Effect
 =========================  ====================================================
 Trace checkboxes           One group per 4D dataset; the active one starts
                            checked. Every checked dataset is plotted.
@@ -65,14 +75,6 @@ data, e.g. the regressors of a design matrix::
         "predicted": cortex.Volume(predicted, "S1", "fullhead"),
         "stimulus 1": stim1,                                   # (t,)
     })
-
-RGB data
-^^^^^^^^
-
-For a ``VolumeRGB`` or ``VertexRGB`` the panel plots the red, green and
-blue channels as separate traces, each with its own checkbox and color,
-above a strip showing the blended color painted on the brain at each
-timepoint.
 
 
 See also

@@ -31,6 +31,14 @@ the subject's filestore entry like any other surface info.
 To turn it on by default, set ``bumpy_flatmap = true`` in the
 ``[webgl_viewopts]`` section of ``options.cfg`` (see :doc:`/install`).
 
+What the relief shows
+^^^^^^^^^^^^^^^^^^^^^
+
+The relief is the shape a slab of cortex would take if it were peeled off
+the white matter and laid flat: thicker where the pia carries more area than
+the white matter beneath it, which is over a gyral crown, and thinner in a
+sulcal fundus.
+
 
 Options
 ~~~~~~~
@@ -54,9 +62,8 @@ to the data drawn underneath. The slider starts at the configured value and
 runs from 0 to five times true scale, or to twice the configured value if
 that is already higher. It does nothing while ``bumpy_flatmap`` is off.
 
-
 Lighting
-~~~~~~~~
+^^^^^^^^
 
 Unfolding towards a flatmap normally drives illumination to fully uniform
 and specularity to zero, since a flat sheet has no shape for directional
@@ -66,15 +73,6 @@ lighting to 1 instead, which is the direction that reads as shaded relief.
 The lighting sliders (see :doc:`/webgl_controls`) move to show the values in effect
 and can still be dragged afterwards; the next change to ``unfold`` or
 ``bumpy_flatmap`` drives them back from the configured defaults.
-
-
-How it works
-~~~~~~~~~~~~
-
-The relief is the shape a slab of cortex would take if it were peeled off
-the white matter and laid flat: thicker where the pia carries more area than
-the white matter beneath it, which is over a gyral crown, and thinner in a
-sulcal fundus.
 
 
 See also

@@ -13,7 +13,10 @@
      add a one-line "See :doc:`/features/my_feature`" pointer.
    * Put images next to the page in docs/features/.
 
-   Headings: = for the title, ~ for sections, ^ for subsections.
+   Headings: = for the title, ~ for sections, ^ for subsections. The
+   sections are fixed: Using it, Options, See also, Implementation notes,
+   in that order. Anything else goes in a ^ subsection of Using it or
+   Options, never in a new ~ section.
 
 
 Feature name
@@ -47,6 +50,19 @@ Using it
 To turn it on by default, set ``my_feature = true`` in the
 ``[webgl_viewopts]`` section of ``options.cfg`` (see :doc:`/install`).
 
+.. Optional subsections, each named for its topic, for workflows beyond
+   the shortest path (e.g. "Saving views"). If the result needs
+   interpreting (what a color, height or value stands for), add a short
+   subsection named for what it explains, e.g. "What the relief shows".
+   If one sentence covers it, put it in the intro instead. Leave
+   derivations to the docstring or gallery example and link them under
+   See also.
+
+What X shows
+^^^^^^^^^^^^
+
+...
+
 
 Options
 ~~~~~~~
@@ -62,12 +78,15 @@ Option                     Effect
 =========================  ====================================================
 
 
-How it works (optional)
-~~~~~~~~~~~~~~~~~~~~~~~
+.. Optional subsections, each named for its topic (e.g. "Lighting",
+   "Reference traces"), for an option that needs more than a table row,
+   or for a second group of options with its own table (e.g. "Smoothing",
+   "Rendering").
 
-.. A short conceptual paragraph: what is computed or shown, in terms a user
-   needs to interpret the result. Leave the derivation to the API docstring
-   or the gallery example and link it.
+Lighting
+^^^^^^^^
+
+...
 
 
 See also
